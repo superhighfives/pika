@@ -23,6 +23,9 @@ struct PopoverContentView: View {
             .padding(.horizontal, 12)
             // The same above and below, so the controls sit in the middle of the bar.
             .padding(.vertical, 7)
+            // Solid, like the main window's title bar. Left clear, it showed the popover's
+            // material, which a light popover over a dark desktop turns grey.
+            .background(Color(nsColor: .windowBackgroundColor))
             Color.clear
                 .frame(height: height)
                 .overlay(alignment: .top) {
