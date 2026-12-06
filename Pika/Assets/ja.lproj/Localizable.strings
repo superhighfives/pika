@@ -530,6 +530,27 @@
 /* Export palette */
 "palette.export" = "パレットをエクスポート";
 
+/* Add the foreground and background to a palette as a pair */
+"palette.add.pair" = "ペアを追加";
+
+/* Add the foreground to a palette as a single color */
+"palette.add.foreground" = "前景色を追加";
+
+/* Add the background to a palette as a single color */
+"palette.add.background" = "背景色を追加";
+
+/* Heading for a palette's single colors */
+"palette.colors" = "カラー";
+
+/* Use a palette's single color as the foreground */
+"palette.apply.foreground" = "前景色として適用";
+
+/* Use a palette's single color as the background */
+"palette.apply.background" = "背景色として適用";
+
+/* Tooltip on a palette's single color */
+"palette.color.help" = "クリックで前景色、Option-クリックで背景色として適用";
+
 /* Export color history */
 "history.export" = "カラー履歴をエクスポート";
 

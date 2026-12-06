@@ -77,7 +77,9 @@ class Exporter {
         """
     }
 
-    static func paletteToJSON(pairs: [ColorPair], name: String?) -> String {
+    /// `colors` holds the pairs, as it always has. A palette's single colours, if it has any,
+    /// go in `swatches` as a list of hex values, so files without them are unchanged.
+    static func paletteToJSON(pairs: [ColorPair], name: String?, singleColors: [PaletteColor] = []) -> String {
         let isHistory = name == nil
         let formatter = isHistory ? ISO8601DateFormatter() : nil
         let entries: [[String: String]] = pairs.map { pair in
@@ -92,10 +94,13 @@ class Exporter {
             return entry
         }
 
-        let wrapper: [String: Any] = [
+        var wrapper: [String: Any] = [
             "name": name ?? "Color History",
             "colors": entries,
         ]
+        if !singleColors.isEmpty {
+            wrapper["swatches"] = singleColors.map { $0.color.toHexString() }
+        }
 
         if let data = try? JSONSerialization.data(
             withJSONObject: wrapper, options: [.prettyPrinted, .sortedKeys]

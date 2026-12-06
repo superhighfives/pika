@@ -58,9 +58,29 @@ struct ColorHistoryDrawer: View {
                                     isAutoHistory: isAutoHistory
                                 )
                             }
+                            // A named palette's single colours follow its pairs, set apart.
+                            if !isAutoHistory, let colors = activePalette?.colors, !colors.isEmpty {
+                                if !(activePalette?.pairs.isEmpty ?? true) {
+                                    Divider().frame(height: 24).padding(.horizontal, 2)
+                                }
+                                ForEach(colors) { paletteColor in
+                                    PaletteColorSwatch(
+                                        paletteColor: paletteColor,
+                                        onApply: { eyedroppers.applyPaletteColor(paletteColor, to: $0) },
+                                        onRemove: {
+                                            eyedroppers.deleteColorFromPalette(
+                                                paletteIndex: activePaletteIndex, colorID: paletteColor.id
+                                            )
+                                        }
+                                    )
+                                    // Level with the pair tiles, which have their contrast under them.
+                                    .padding(.bottom, 12)
+                                }
+                            }
                         }
                         .padding(.horizontal, 8)
                         .animation(.easeInOut(duration: 0.2), value: activePalette?.pairs)
+                        .animation(.easeInOut(duration: 0.2), value: activePalette?.colors)
                     }
                     .id(activePalette?.id)
                     .transition(slideTransition)
@@ -95,18 +115,13 @@ struct ColorHistoryDrawer: View {
                         .buttonStyle(.plain)
                         .help(PikaText.textHistoryClear)
                     } else {
-                        Button(action: {
-                            eyedroppers.addCurrentToPalette(at: activePaletteIndex)
-                        }) {
+                        PaletteAddMenu(paletteIndex: activePaletteIndex) {
                             Image(systemName: "plus")
                                 .font(.system(size: 16, weight: .semibold))
-                                .foregroundStyle(.secondary)
-                                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                                .offset(x: -2, y: -2)
-                                .contentShape(Rectangle())
                         }
-                        .buttonStyle(.plain)
-                        .help(PikaText.textPaletteAddColor)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .offset(x: -2, y: -2)
                     }
                 }
                 .frame(width: 50)

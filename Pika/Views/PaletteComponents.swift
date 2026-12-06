@@ -305,3 +305,78 @@ struct SwatchContrastLabel: View {
         }
     }
 }
+
+/// One of a named palette's single colours: a plain swatch. Click to set it as the foreground,
+/// Option-click for the background; the context menu has both, and removes it.
+struct PaletteColorSwatch: View {
+    let paletteColor: PaletteColor
+    var size: CGFloat = 24
+    let onApply: (Eyedropper.Types) -> Void
+    let onRemove: () -> Void
+
+    @Default(.colorFormat) private var colorFormat
+    @Default(.copyFormat) private var copyFormat
+
+    @State private var isHovered = false
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: size / 4, style: .continuous)
+            .fill(Color(paletteColor.color))
+            .overlay(
+                RoundedRectangle(cornerRadius: size / 4, style: .continuous)
+                    .strokeBorder(Color.primary.opacity(0.12))
+            )
+            .frame(width: size, height: size)
+            .shadow(color: .black.opacity(isHovered ? 0.25 : 0), radius: 3, y: 1)
+            .contentShape(Rectangle())
+            .animation(.easeInOut(duration: 0.1), value: isHovered)
+            .onHover { isHovered = $0 }
+            .onTapGesture {
+                onApply(NSEvent.modifierFlags.contains(.option) ? .background : .foreground)
+            }
+            .contextMenu {
+                Button(PikaText.textPaletteApplyForeground) { onApply(.foreground) }
+                Button(PikaText.textPaletteApplyBackground) { onApply(.background) }
+                Divider()
+                Button(PikaText.textPaletteRemoveChip, action: onRemove)
+            }
+            .help("\(value)\n\(PikaText.textPaletteColorHelp)")
+            .accessibilityElement()
+            .accessibilityLabel(value)
+            .accessibilityAddTraits(.isButton)
+    }
+
+    private var value: String {
+        let color = paletteColor.color
+        return (color.usingColorSpace(Defaults[.colorSpace]) ?? color).toFormat(format: colorFormat, style: copyFormat)
+    }
+}
+
+/// A named palette's add button: a click adds the current pair, as it always has; its menu adds
+/// the foreground or background on its own as a single colour.
+struct PaletteAddMenu<Label: View>: View {
+    @EnvironmentObject var eyedroppers: Eyedroppers
+    let paletteIndex: Int
+    @ViewBuilder let label: () -> Label
+
+    var body: some View {
+        Menu {
+            Button(PikaText.textPaletteAddPair) { eyedroppers.addCurrentToPalette(at: paletteIndex) }
+            Divider()
+            Button(PikaText.textPaletteAddForeground) {
+                eyedroppers.addColorToPalette(at: paletteIndex, from: .foreground)
+            }
+            Button(PikaText.textPaletteAddBackground) {
+                eyedroppers.addColorToPalette(at: paletteIndex, from: .background)
+            }
+        } label: {
+            label()
+        } primaryAction: {
+            eyedroppers.addCurrentToPalette(at: paletteIndex)
+        }
+        .menuStyle(.borderlessButton)
+        .menuIndicator(.visible)
+        .fixedSize()
+        .help(PikaText.textPaletteAddColor)
+    }
+}

@@ -286,6 +286,13 @@ enum PikaText {
     static let textPaletteNamePlaceholder = NSLocalizedString("palette.name.placeholder", comment: "My palette")
     static let textPaletteAddColor = NSLocalizedString("palette.add", comment: "Add to palette")
     static let textPaletteExport = NSLocalizedString("palette.export", comment: "Export palette")
+    static let textPaletteAddPair = NSLocalizedString("palette.add.pair", comment: "Add the foreground and background to a palette as a pair")
+    static let textPaletteAddForeground = NSLocalizedString("palette.add.foreground", comment: "Add the foreground to a palette as a single color")
+    static let textPaletteAddBackground = NSLocalizedString("palette.add.background", comment: "Add the background to a palette as a single color")
+    static let textPaletteColors = NSLocalizedString("palette.colors", comment: "Heading for a palette's single colors")
+    static let textPaletteApplyForeground = NSLocalizedString("palette.apply.foreground", comment: "Use a palette's single color as the foreground")
+    static let textPaletteApplyBackground = NSLocalizedString("palette.apply.background", comment: "Use a palette's single color as the background")
+    static let textPaletteColorHelp = NSLocalizedString("palette.color.help", comment: "Tooltip on a palette's single color")
     static let textHistoryExport = NSLocalizedString("history.export", comment: "Export color history")
     static let textHistoryClearConfirm = NSLocalizedString("history.clear.confirm", comment: "Are you sure you want to clear all history?")
 

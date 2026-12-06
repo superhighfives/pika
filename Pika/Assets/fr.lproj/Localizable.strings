@@ -607,6 +607,27 @@
 /* Export palette */
 "palette.export" = "Exporter la palette";
 
+/* Add the foreground and background to a palette as a pair */
+"palette.add.pair" = "Ajouter la paire";
+
+/* Add the foreground to a palette as a single color */
+"palette.add.foreground" = "Ajouter la couleur de premier plan";
+
+/* Add the background to a palette as a single color */
+"palette.add.background" = "Ajouter la couleur d'arrière-plan";
+
+/* Heading for a palette's single colors */
+"palette.colors" = "Couleurs";
+
+/* Use a palette's single color as the foreground */
+"palette.apply.foreground" = "Appliquer au premier plan";
+
+/* Use a palette's single color as the background */
+"palette.apply.background" = "Appliquer à l'arrière-plan";
+
+/* Tooltip on a palette's single color */
+"palette.color.help" = "Cliquez pour l'appliquer au premier plan, Option-clic pour l'arrière-plan";
+
 /* Export color history */
 "history.export" = "Exporter l'historique des couleurs";
 

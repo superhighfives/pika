@@ -325,7 +325,7 @@ extension ContentView {
         let palette: Palette? = (idx >= 0 && idx < palettes.count) ? palettes[idx] : palettes.first
         guard let palette = palette else { return }
 
-        let json = Exporter.paletteToJSON(pairs: palette.pairs, name: palette.name)
+        let json = Exporter.paletteToJSON(pairs: palette.pairs, name: palette.name, singleColors: palette.colors)
         let invalidChars = CharacterSet(charactersIn: "/:\\")
         let fileName = (palette.name ?? "color-history")
             .lowercased()

@@ -530,6 +530,27 @@
 /* Export palette */
 "palette.export" = "Izvezi paletu boja";
 
+/* Add the foreground and background to a palette as a pair */
+"palette.add.pair" = "Dodaj par";
+
+/* Add the foreground to a palette as a single color */
+"palette.add.foreground" = "Dodaj prednju boju";
+
+/* Add the background to a palette as a single color */
+"palette.add.background" = "Dodaj boju pozadine";
+
+/* Heading for a palette's single colors */
+"palette.colors" = "Boje";
+
+/* Use a palette's single color as the foreground */
+"palette.apply.foreground" = "Primijeni kao prednju boju";
+
+/* Use a palette's single color as the background */
+"palette.apply.background" = "Primijeni kao pozadinu";
+
+/* Tooltip on a palette's single color */
+"palette.color.help" = "Kliknite za primjenu kao prednje boje, Option-klik za pozadinu";
+
 /* Export color history */
 "history.export" = "Izvezi povijest boja";
 

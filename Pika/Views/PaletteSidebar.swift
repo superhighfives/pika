@@ -109,32 +109,36 @@ struct PaletteSidebar: View {
             GeometryReader { geo in
                 let tileHeight = Self.tileHeight(showingHalfRowIn: geo.size.height, showsContrast: contrastStandard != .both)
                 ScrollView {
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: Self.rowSpacing) {
-                        ForEach(activePalette?.pairs ?? []) { pair in
-                            SidebarSwatch(
-                                pair: pair,
-                                tileHeight: tileHeight,
-                                isActive: pair.id == eyedroppers.activeHistoryID,
-                                isAutoHistory: isAutoHistory,
-                                onApplyBoth: { eyedroppers.applyHistoryEntry(pair) },
-                                onApplyForeground: {
-                                    eyedroppers.foreground.set(pair.foregroundColor)
-                                    eyedroppers.recordHistory()
-                                },
-                                onApplyBackground: {
-                                    eyedroppers.background.set(pair.backgroundColor)
-                                    eyedroppers.recordHistory()
-                                },
-                                onRemove: { remove(pair) },
-                                onClearAll: isAutoHistory ? { isShowingClearConfirm = true } : nil
-                            )
+                    VStack(alignment: .leading, spacing: 0) {
+                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: Self.rowSpacing) {
+                            ForEach(activePalette?.pairs ?? []) { pair in
+                                SidebarSwatch(
+                                    pair: pair,
+                                    tileHeight: tileHeight,
+                                    isActive: pair.id == eyedroppers.activeHistoryID,
+                                    isAutoHistory: isAutoHistory,
+                                    onApplyBoth: { eyedroppers.applyHistoryEntry(pair) },
+                                    onApplyForeground: {
+                                        eyedroppers.foreground.set(pair.foregroundColor)
+                                        eyedroppers.recordHistory()
+                                    },
+                                    onApplyBackground: {
+                                        eyedroppers.background.set(pair.backgroundColor)
+                                        eyedroppers.recordHistory()
+                                    },
+                                    onRemove: { remove(pair) },
+                                    onClearAll: isAutoHistory ? { isShowingClearConfirm = true } : nil
+                                )
+                            }
                         }
+                        .padding(.horizontal, 16)
+                        // Room for the selected swatch's ring, which sits outside the tile.
+                        .padding(.top, 4)
+                        .padding(.bottom, 12)
+                        .animation(.easeInOut(duration: 0.2), value: activePalette?.pairs)
+
+                        singleColors
                     }
-                    .padding(.horizontal, 16)
-                    // Room for the selected swatch's ring, which sits outside the tile.
-                    .padding(.top, 4)
-                    .padding(.bottom, 12)
-                    .animation(.easeInOut(duration: 0.2), value: activePalette?.pairs)
                 }
             }
         }
@@ -186,7 +190,30 @@ struct PaletteSidebar: View {
             .padding(.bottom, 6)
     }
 
-    /// Clear for the history, add the current pair for a named palette.
+    /// A named palette's single colours, under its pairs, as small plain swatches.
+    @ViewBuilder private var singleColors: some View {
+        if let palette = activePalette, !palette.isAutoHistory, !palette.colors.isEmpty {
+            VStack(alignment: .leading, spacing: 0) {
+                sectionHeader(PikaText.textPaletteColors)
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 5), spacing: 6) {
+                    ForEach(palette.colors) { paletteColor in
+                        PaletteColorSwatch(
+                            paletteColor: paletteColor,
+                            onApply: { eyedroppers.applyPaletteColor(paletteColor, to: $0) },
+                            onRemove: {
+                                eyedroppers.deleteColorFromPalette(paletteIndex: activePaletteIndex, colorID: paletteColor.id)
+                            }
+                        )
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 12)
+                .animation(.easeInOut(duration: 0.2), value: palette.colors)
+            }
+        }
+    }
+
+    /// Clear for the history; for a named palette, add the current pair, or one of its colours.
     @ViewBuilder private var paletteAction: some View {
         if isAutoHistory {
             Button(action: { isShowingClearConfirm = true }) {
@@ -197,12 +224,10 @@ struct PaletteSidebar: View {
             .help(PikaText.textHistoryClear)
             .padding(.bottom, 6)
         } else {
-            Button(action: { eyedroppers.addCurrentToPalette(at: activePaletteIndex) }) {
+            PaletteAddMenu(paletteIndex: activePaletteIndex) {
                 Image(systemName: "plus").font(.system(size: 11, weight: .semibold))
             }
-            .buttonStyle(.plain)
             .foregroundStyle(.secondary)
-            .help(PikaText.textPaletteAddColor)
             .padding(.bottom, 6)
         }
     }
@@ -219,7 +244,7 @@ struct PaletteSidebar: View {
                     .font(.system(size: 12, weight: isSelected ? .medium : .regular))
                     .lineLimit(1)
                 Spacer(minLength: 4)
-                Text("\(palette.pairs.count)")
+                Text("\(palette.count)")
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
@@ -250,7 +275,8 @@ struct PaletteSidebar: View {
         }
     }
 
-    /// The history's clock, or a named palette's first pair split on the diagonal.
+    /// The history's clock, or a named palette's first pair split on the diagonal, else its first
+    /// single colour.
     @ViewBuilder private func paletteIcon(_ palette: Palette) -> some View {
         if palette.isAutoHistory {
             Image(systemName: "clock").font(.system(size: 12)).frame(width: 14)
@@ -262,6 +288,11 @@ struct PaletteSidebar: View {
             .frame(width: 14, height: 14)
             .clipShape(RoundedRectangle(cornerRadius: 3.5, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 3.5, style: .continuous).strokeBorder(Color.primary.opacity(0.15)))
+        } else if let first = palette.colors.first {
+            RoundedRectangle(cornerRadius: 3.5, style: .continuous)
+                .fill(Color(first.color))
+                .frame(width: 14, height: 14)
+                .overlay(RoundedRectangle(cornerRadius: 3.5, style: .continuous).strokeBorder(Color.primary.opacity(0.15)))
         } else {
             RoundedRectangle(cornerRadius: 3.5, style: .continuous)
                 .strokeBorder(Color.secondary.opacity(0.6))

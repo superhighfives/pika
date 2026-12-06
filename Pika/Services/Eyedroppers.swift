@@ -323,4 +323,27 @@ extension Eyedroppers {
         Defaults[.palettes] = palettes
         if activeHistoryID == pairID { activeHistoryID = nil }
     }
+
+    /// Adds the current foreground or background to a named palette as a single colour, first.
+    func addColorToPalette(at index: Int, from type: Eyedropper.Types) {
+        var palettes = Defaults[.palettes]
+        guard index > 0, index < palettes.count else { return }
+        let color = type == .foreground ? foreground.color : background.color
+        palettes[index].colors.insert(PaletteColor(color: color), at: 0)
+        Defaults[.palettes] = palettes
+    }
+
+    func deleteColorFromPalette(paletteIndex: Int, colorID: UUID) {
+        var palettes = Defaults[.palettes]
+        guard paletteIndex > 0, paletteIndex < palettes.count else { return }
+        palettes[paletteIndex].colors.removeAll { $0.id == colorID }
+        Defaults[.palettes] = palettes
+    }
+
+    /// Sets a palette's single colour as the foreground or background, and records the new pair
+    /// in the history, as applying one side of a pair does.
+    func applyPaletteColor(_ paletteColor: PaletteColor, to type: Eyedropper.Types) {
+        (type == .foreground ? foreground : background).set(paletteColor.color)
+        recordHistory()
+    }
 }

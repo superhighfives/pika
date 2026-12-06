@@ -106,6 +106,77 @@ final class ColorPairTests: XCTestCase {
         XCTAssertFalse(palette.isAutoHistory)
     }
 
+    /// A palette as stored before single colours: no `colors` key. It must decode, with none.
+    func test_palette_decodesFormatWithoutColors() throws {
+        let legacy = """
+        {
+          "id": "11111111-2222-3333-4444-555555555555",
+          "name": "Brand",
+          "createdAt": 700000000,
+          "pairs": [
+            {
+              "id": "66666666-7777-8888-9999-000000000000",
+              "foregroundHex": "#123456",
+              "backgroundHex": "#abcdef",
+              "date": 700000000,
+              "foregroundComponents": [0.07, 0.2, 0.34],
+              "backgroundComponents": [0.67, 0.8, 0.94]
+            },
+            {
+              "id": "66666666-7777-8888-9999-000000000001",
+              "foregroundHex": "#ff0000",
+              "backgroundHex": "#000000",
+              "date": 600000000
+            }
+          ]
+        }
+        """
+        let palette = try JSONDecoder().decode(Palette.self, from: Data(legacy.utf8))
+        XCTAssertEqual(palette.id, UUID(uuidString: "11111111-2222-3333-4444-555555555555"))
+        XCTAssertEqual(palette.name, "Brand")
+        XCTAssertEqual(palette.pairs.count, 2)
+        XCTAssertEqual(palette.pairs[0].foregroundHex, "#123456")
+        XCTAssertEqual(palette.pairs[0].foregroundComponents, [0.07, 0.2, 0.34])
+        XCTAssertNil(palette.pairs[1].foregroundComponents)
+        XCTAssertEqual(palette.createdAt.timeIntervalSinceReferenceDate, 700_000_000, accuracy: 0.001)
+        XCTAssertTrue(palette.colors.isEmpty)
+        XCTAssertEqual(palette.count, 2)
+    }
+
+    /// The history as stored before single colours: `name` absent.
+    func test_palette_decodesHistoryWithoutNameOrColors() throws {
+        let legacy = """
+        {"id": "11111111-2222-3333-4444-555555555555", "createdAt": 0, "pairs": []}
+        """
+        let palette = try JSONDecoder().decode(Palette.self, from: Data(legacy.utf8))
+        XCTAssertTrue(palette.isAutoHistory)
+        XCTAssertTrue(palette.colors.isEmpty)
+    }
+
+    /// With no single colours, a palette stores exactly the keys it did before, so a build
+    /// without them reads it unchanged.
+    func test_palette_withoutColors_encodesNoColorsKey() throws {
+        let palette = Palette(id: UUID(), name: "Brand", pairs: [], createdAt: Date())
+        let object = try JSONSerialization.jsonObject(with: JSONEncoder().encode(palette))
+        let keys = try Set(XCTUnwrap(object as? [String: Any]).keys)
+        XCTAssertEqual(keys, ["id", "name", "pairs", "createdAt"])
+    }
+
+    func test_palette_withColors_roundTrips() throws {
+        let red = try XCTUnwrap(NSColor.fromHex("#ff0000", in: .sRGB))
+        let palette = Palette(
+            id: UUID(), name: "Brand", pairs: [],
+            colors: [PaletteColor(color: red), PaletteColor(hex: "#00ff00")], createdAt: Date()
+        )
+        let decoded = try JSONDecoder().decode(Palette.self, from: JSONEncoder().encode(palette))
+        XCTAssertEqual(decoded.colors.map(\.id), palette.colors.map(\.id))
+        XCTAssertEqual(decoded.colors[0].color.toHexString(style: .css), "#ff0000")
+        XCTAssertNotNil(decoded.colors[0].components)
+        // Hex only, as a fallback.
+        XCTAssertEqual(decoded.colors[1].color.toHexString(style: .css), "#00ff00")
+        XCTAssertEqual(decoded.count, 2)
+    }
+
     func test_maxHistory_is20() {
         // Changing this bound without auditing the history/undo stack truncation
         // logic in Eyedroppers would silently drop user data.

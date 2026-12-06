@@ -100,4 +100,19 @@ final class ExporterTests: XCTestCase {
         XCTAssertLessThan(colorsRange.lowerBound, nameRange.lowerBound,
                           "Keys should be alphabetically sorted")
     }
+
+    // MARK: - paletteToJSON: single colours
+
+    func test_paletteToJSON_withoutSingleColors_hasNoSwatchesKey() throws {
+        let pair = makePair(fg: "#ff0000", bg: "#00ff00", date: Date(timeIntervalSince1970: 0))
+        let parsed = try decode(Exporter.paletteToJSON(pairs: [pair], name: "Brand"))
+        XCTAssertNil(parsed["swatches"])
+    }
+
+    func test_paletteToJSON_listsSingleColorsAsSwatches() throws {
+        let colors = [PaletteColor(hex: "#ff0000"), PaletteColor(hex: "#0000ff")]
+        let parsed = try decode(Exporter.paletteToJSON(pairs: [], name: "Brand", singleColors: colors))
+        XCTAssertEqual(parsed["swatches"] as? [String], ["#ff0000", "#0000ff"])
+        XCTAssertEqual((parsed["colors"] as? [Any])?.count, 0)
+    }
 }

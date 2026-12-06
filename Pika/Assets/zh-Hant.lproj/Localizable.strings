@@ -607,6 +607,27 @@
 /* Export palette */
 "palette.export" = "匯出調色盤";
 
+/* Add the foreground and background to a palette as a pair */
+"palette.add.pair" = "加入顏色組合";
+
+/* Add the foreground to a palette as a single color */
+"palette.add.foreground" = "加入前景色";
+
+/* Add the background to a palette as a single color */
+"palette.add.background" = "加入背景色";
+
+/* Heading for a palette's single colors */
+"palette.colors" = "顏色";
+
+/* Use a palette's single color as the foreground */
+"palette.apply.foreground" = "用作前景色";
+
+/* Use a palette's single color as the background */
+"palette.apply.background" = "用作背景色";
+
+/* Tooltip on a palette's single color */
+"palette.color.help" = "按一下以用作前景色，按住 Option 按一下以用作背景色";
+
 /* Export color history */
 "history.export" = "匯出顏色歷史記錄";
 

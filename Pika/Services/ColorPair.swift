@@ -62,12 +62,12 @@ struct ColorPair: Codable, Identifiable, Equatable {
         )
     }
 
-    private static func components(of color: NSColor) -> [Double]? {
+    fileprivate static func components(of color: NSColor) -> [Double]? {
         guard let extended = color.usingColorSpace(.extendedSRGB) else { return nil }
         return [extended.redComponent, extended.greenComponent, extended.blueComponent].map(Double.init)
     }
 
-    private static func color(_ components: [Double]?, hex: String) -> NSColor {
+    fileprivate static func color(_ components: [Double]?, hex: String) -> NSColor {
         if let components, components.count == 3 {
             return NSColor(colorSpace: .extendedSRGB, components: components.map { CGFloat($0) } + [1], count: 4)
         }
@@ -99,11 +99,76 @@ struct ColorPair: Codable, Identifiable, Equatable {
     }
 }
 
+/// One colour saved on its own in a named palette, rather than as a foreground and background
+/// pair. Stored like a `ColorPair`'s colours: extended sRGB components, with the hex as read
+/// when it was saved for reference.
+struct PaletteColor: Codable, Identifiable, Equatable {
+    let id: UUID
+    let hex: String
+    let date: Date
+    var components: [Double]?
+
+    init(id: UUID = UUID(), hex: String, date: Date = Date(), components: [Double]? = nil) {
+        self.id = id
+        self.hex = hex
+        self.date = date
+        self.components = components
+    }
+
+    init(id: UUID = UUID(), color: NSColor, date: Date = Date()) {
+        self.init(id: id, hex: color.toHexString(), date: date, components: ColorPair.components(of: color))
+    }
+
+    var color: NSColor { ColorPair.color(components, hex: hex) }
+
+    /// Equal when both read as the same hex in the current colour space.
+    static func == (lhs: PaletteColor, rhs: PaletteColor) -> Bool {
+        lhs.color.toHex() == rhs.color.toHex()
+    }
+}
+
 struct Palette: Codable, Identifiable {
     let id: UUID
     var name: String?
     var pairs: [ColorPair]
+    /// Single colours, kept apart from the pairs. Only named palettes add to it; the history
+    /// stays pairs only. Palettes saved before 2.2 have no `colors` key and decode with none.
+    var colors: [PaletteColor]
     let createdAt: Date
 
     var isAutoHistory: Bool { name == nil }
+
+    /// How many swatches the palette holds: its pairs and its single colours.
+    var count: Int { pairs.count + colors.count }
+
+    init(id: UUID, name: String?, pairs: [ColorPair], colors: [PaletteColor] = [], createdAt: Date) {
+        self.id = id
+        self.name = name
+        self.pairs = pairs
+        self.colors = colors
+        self.createdAt = createdAt
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, name, pairs, colors, createdAt
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(UUID.self, forKey: .id)
+        name = try container.decodeIfPresent(String.self, forKey: .name)
+        pairs = try container.decode([ColorPair].self, forKey: .pairs)
+        colors = try container.decodeIfPresent([PaletteColor].self, forKey: .colors) ?? []
+        createdAt = try container.decode(Date.self, forKey: .createdAt)
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(id, forKey: .id)
+        try container.encodeIfPresent(name, forKey: .name)
+        try container.encode(pairs, forKey: .pairs)
+        // Left out when empty, so the history and pairs-only palettes store exactly as before.
+        if !colors.isEmpty { try container.encode(colors, forKey: .colors) }
+        try container.encode(createdAt, forKey: .createdAt)
+    }
 }
