@@ -35,7 +35,7 @@ struct ComplianceToggleGroup: View {
                         }
                         ComplianceToggle(
                             title: "AA", isCompliant: wcag.ratio45,
-                            tooltip: PikaText.textColorWCAG45, size: size
+                            tooltip: PikaText.textColorWCAG45Normal, size: size
                         )
                         ComplianceToggle(
                             title: "AAA", isCompliant: wcag.ratio70,
@@ -55,7 +55,7 @@ struct ComplianceToggleGroup: View {
                         )
                         ComplianceToggle(
                             title: "AAA", isCompliant: wcag.ratio45,
-                            tooltip: PikaText.textColorWCAG45, large: true, size: size
+                            tooltip: PikaText.textColorWCAG45Large, large: true, size: size
                         )
                     }
                 }

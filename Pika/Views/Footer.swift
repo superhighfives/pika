@@ -149,10 +149,10 @@ private struct CompactBothFooter: View {
                     }
                 } else {
                     HStack(spacing: 10.0) {
-                        CompactBadge(title: "AA", isCompliant: wcag.ratio45, tooltip: PikaText.textColorWCAG45)
+                        CompactBadge(title: "AA", isCompliant: wcag.ratio45, tooltip: PikaText.textColorWCAG45Normal)
                         CompactBadge(title: "AAA", isCompliant: wcag.ratio70, tooltip: PikaText.textColorWCAG70)
                         CompactBadge(title: "AA LG", isCompliant: wcag.ratio30, tooltip: PikaText.textColorWCAG30)
-                        CompactBadge(title: "AAA LG", isCompliant: wcag.ratio45, tooltip: PikaText.textColorWCAG45)
+                        CompactBadge(title: "AAA LG", isCompliant: wcag.ratio45, tooltip: PikaText.textColorWCAG45Large)
                     }
                 }
             }

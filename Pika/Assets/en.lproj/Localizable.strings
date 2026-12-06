@@ -204,16 +204,22 @@
 "color.gamut.outside" = "Your display can’t show this color, so the swatch shows the closest one it can. Lab and OKLCH keep the exact value you entered; hex and RGB show the closest color.";
 
 /* WCAG 3:1 */
-"color.wcag.30" = "WCAG 2 level AA requires a contrast ratio of at least 3:1 for large (18pt / ~24px) or bold (14pt / ~18.6px) text, and for non-text content like UI.";
+"color.wcag.30" = "Needs a contrast ratio of 3:1 or more. WCAG 2 SC 1.4.3 Contrast (Minimum), level AA, for large text: 18pt (24px) or larger, or 14pt (18.66px) bold. Also SC 1.4.11 Non-text Contrast, level AA, for UI components and graphics.";
 
 /* WCAG 4.5:1 */
-"color.wcag.45" = "WCAG 2 level AA requires a contrast ratio of at least 4.5:1 for normal text. WCAG 2 level AAA requires at least 4.5:1 for large (18pt / ~24px) or bold (14pt / ~18.6px) text.";
+"color.wcag.45" = "Needs a contrast ratio of 4.5:1 or more. WCAG 2 SC 1.4.3 Contrast (Minimum), level AA, for normal text, and SC 1.4.6 Contrast (Enhanced), level AAA, for large text: 18pt (24px) or larger, or 14pt (18.66px) bold.";
+
+/* WCAG 4.5:1, normal text only (AA) */
+"color.wcag.45.normal" = "Needs a contrast ratio of 4.5:1 or more. WCAG 2 SC 1.4.3 Contrast (Minimum), level AA, for normal text.";
+
+/* WCAG 4.5:1, large text only (AAA) */
+"color.wcag.45.large" = "Needs a contrast ratio of 4.5:1 or more. WCAG 2 SC 1.4.6 Contrast (Enhanced), level AAA, for large text: 18pt (24px) or larger, or 14pt (18.66px) bold.";
 
 /* WCAG 7:1 */
-"color.wcag.70" = "WCAG 2 level AAA requires a contrast ratio of at least 7:1 for normal text.";
+"color.wcag.70" = "Needs a contrast ratio of 7:1 or more. WCAG 2 SC 1.4.6 Contrast (Enhanced), level AAA, for normal text.";
 
 /* APCA 30 */
-"color.apca.30" = "APCA Lc 30 is the absolute minimum for any text, and only for text that doesn’t need to be read fluently, like placeholders, disabled controls and copyright notices. Also suits solid icons and other non-text content.";
+"color.apca.30" = "APCA Lc 30 is the absolute minimum for any text, and only for text that doesn’t need to be read fluently, like placeholders, disabled controls and copyright notices. Also suits solid icons and other non-text content. Below it, Lc 15 is the minimum for non-text that only needs to be noticed, like dividers at least 5px thick.";
 
 /* APCA 45 */
 "color.apca.45" = "APCA Lc 45 is the minimum for large text such as headlines: at least 36px at regular weight, or 24px bold.";
@@ -458,6 +464,18 @@
 
 /* WCAG and APCA description */
 "help.basics.standards" = "WCAG 2 gives a ratio (AA needs 4.5:1 for text). APCA gives an Lc value that accounts for size and weight, but isn’t a standard yet.";
+
+/* Reading the WCAG results */
+"help.basics.wcag.title" = "WCAG results";
+
+/* What the WCAG badges check */
+"help.basics.wcag" = "AA and AAA are WCAG 2 levels, from SC 1.4.3 and SC 1.4.6. LG means large text: 18pt or larger, or 14pt bold. The 3:1 check also covers UI and graphics (SC 1.4.11).";
+
+/* Reading the APCA results */
+"help.basics.apca.title" = "APCA results";
+
+/* What the APCA badges check */
+"help.basics.apca" = "Each check is a minimum Lc: Baseline 30 for placeholders and icons, Headline 45 for large text, Title 60 for subheadings and captions, and Body 75 for body text.";
 
 /* Ways to pick a colour */
 "help.basics.pickers.title" = "Ways to Pick a Color";

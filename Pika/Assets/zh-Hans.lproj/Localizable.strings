@@ -179,16 +179,22 @@
 "color.background" = "背景色";
 
 /* WCAG 3:1 */
-"color.wcag.30" = "WCAG 2 级别 AA 要求大文本（18pt / ~24px）或粗体文本（14pt / ~18.6px），以及非文本内容（如 UI）的对比度至少为 3:1。";
+"color.wcag.30" = "对比度需至少为 3:1。WCAG 2 成功标准 1.4.3 对比度（最低），AA 级，适用于大文本：18pt（24px）及以上，或 14pt（18.66px）及以上粗体。也适用于成功标准 1.4.11 非文本对比度，AA 级，用于界面组件和图形。";
 
 /* WCAG 4.5:1 */
-"color.wcag.45" = "WCAG 2 级别 AA 要求普通文本的对比度至少为 4.5:1。WCAG 2 级别 AAA 要求大文本（18pt / ~24px）或粗体文本（14pt / ~18.6px）的对比度至少为 4.5:1。";
+"color.wcag.45" = "对比度需至少为 4.5:1。WCAG 2 成功标准 1.4.3 对比度（最低），AA 级，适用于普通文本；以及成功标准 1.4.6 对比度（增强），AAA 级，适用于大文本：18pt（24px）及以上，或 14pt（18.66px）及以上粗体。";
+
+/* WCAG 4.5:1, normal text only (AA) */
+"color.wcag.45.normal" = "对比度需至少为 4.5:1。WCAG 2 成功标准 1.4.3 对比度（最低），AA 级，适用于普通文本。";
+
+/* WCAG 4.5:1, large text only (AAA) */
+"color.wcag.45.large" = "对比度需至少为 4.5:1。WCAG 2 成功标准 1.4.6 对比度（增强），AAA 级，适用于大文本：18pt（24px）及以上，或 14pt（18.66px）及以上粗体。";
 
 /* WCAG 7:1 */
-"color.wcag.70" = "WCAG 2 级别 AAA 要求普通文本的对比度至少为 7:1。";
+"color.wcag.70" = "对比度需至少为 7:1。WCAG 2 成功标准 1.4.6 对比度（增强），AAA 级，适用于普通文本。";
 
 /* APCA 30 */
-"color.apca.30" = "APCA Lc 30 是任何文本的绝对最低值，且仅适用于无需流畅阅读的文本，例如占位符、已停用的控件和版权声明。也适用于实心图标和其他非文本内容。";
+"color.apca.30" = "APCA Lc 30 是任何文本的绝对最低值，且仅适用于无需流畅阅读的文本，例如占位符、已停用的控件和版权声明。也适用于实心图标和其他非文本内容。低于此值时，Lc 15 是只需能被察觉的非文本元素（如至少 5px 粗的分隔线）的最低值。";
 
 /* APCA 45 */
 "color.apca.45" = "APCA Lc 45 是大文本（如标题）的最低值：常规字重至少 36px，或粗体至少 24px。";
@@ -430,6 +436,18 @@
 
 /* WCAG and APCA description */
 "help.basics.standards" = "WCAG 2 给出对比度（AA 要求文本达到 4.5:1）。APCA 给出的 Lc 值会考虑文字大小和粗细，但它目前还不是正式标准。";
+
+/* Reading the WCAG results */
+"help.basics.wcag.title" = "WCAG 结果";
+
+/* What the WCAG badges check */
+"help.basics.wcag" = "AA 和 AAA 是 WCAG 2 的级别，来自成功标准 1.4.3 和 1.4.6。LG 表示大文本：18pt 及以上，或 14pt 及以上粗体。3:1 检查也适用于界面和图形（1.4.11）。";
+
+/* Reading the APCA results */
+"help.basics.apca.title" = "APCA 结果";
+
+/* What the APCA badges check */
+"help.basics.apca" = "每项检查都是一个最低 Lc 值：基准 30 适用于占位符和图标，标题 45 适用于大文本，副标题 60 适用于副标题和说明文字，正文 75 适用于正文。";
 
 /* Ways to pick a colour */
 "help.basics.pickers.title" = "取色方式";

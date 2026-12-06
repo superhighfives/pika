@@ -179,16 +179,22 @@
 "color.background" = "Tło";
 
 /* WCAG 3:1 */
-"color.wcag.30" = "Norma WCAG 2 poziomu AA wymaga współczynnika kontrastu wynoszącego co najmniej 3:1 dla tekstu dużego (18 pt / ~24 px) lub pogrubionego (14 pt / ~18,6 px), a także dla zawartości innej niż tekst, np. interfejsu użytkownika.";
+"color.wcag.30" = "Wymaga współczynnika kontrastu co najmniej 3:1. WCAG 2, kryterium 1.4.3 Kontrast (minimum), poziom AA, dla dużego tekstu: 18 pt (24 px) lub więcej albo 14 pt (18,66 px) pogrubiony. Także kryterium 1.4.11 Kontrast elementów nietekstowych, poziom AA, dla komponentów interfejsu i grafik.";
 
 /* WCAG 4.5:1 */
-"color.wcag.45" = "Norma WCAG 2 poziomu AA wymaga współczynnika kontrastu co najmniej 4,5:1 dla zwykłego tekstu. Norma WCAG 2 poziomu AAA wymaga współczynnika kontrastu co najmniej 4,5:1 dla tekstu dużego (18 pt / ~24 px) lub pogrubionego (14 pt / ~18,6 px).";
+"color.wcag.45" = "Wymaga współczynnika kontrastu co najmniej 4,5:1. WCAG 2, kryterium 1.4.3 Kontrast (minimum), poziom AA, dla zwykłego tekstu, oraz kryterium 1.4.6 Kontrast (wzmocniony), poziom AAA, dla dużego tekstu: 18 pt (24 px) lub więcej albo 14 pt (18,66 px) pogrubiony.";
+
+/* WCAG 4.5:1, normal text only (AA) */
+"color.wcag.45.normal" = "Wymaga współczynnika kontrastu co najmniej 4,5:1. WCAG 2, kryterium 1.4.3 Kontrast (minimum), poziom AA, dla zwykłego tekstu.";
+
+/* WCAG 4.5:1, large text only (AAA) */
+"color.wcag.45.large" = "Wymaga współczynnika kontrastu co najmniej 4,5:1. WCAG 2, kryterium 1.4.6 Kontrast (wzmocniony), poziom AAA, dla dużego tekstu: 18 pt (24 px) lub więcej albo 14 pt (18,66 px) pogrubiony.";
 
 /* WCAG 7:1 */
-"color.wcag.70" = "Norma WCAG 2 poziomu AAA wymaga, aby w przypadku zwykłego tekstu współczynnik kontrastu wynosił co najmniej 7:1.";
+"color.wcag.70" = "Wymaga współczynnika kontrastu co najmniej 7:1. WCAG 2, kryterium 1.4.6 Kontrast (wzmocniony), poziom AAA, dla zwykłego tekstu.";
 
 /* APCA 30 */
-"color.apca.30" = "APCA Lc 30 to bezwzględne minimum dla jakiegokolwiek tekstu, i to tylko takiego, którego nie trzeba czytać płynnie, np. tekstów zastępczych, wyłączonych elementów sterujących czy informacji o prawach autorskich. Nadaje się też do pełnych ikon i innych elementów nietekstowych.";
+"color.apca.30" = "APCA Lc 30 to bezwzględne minimum dla jakiegokolwiek tekstu, i to tylko takiego, którego nie trzeba czytać płynnie, np. tekstów zastępczych, wyłączonych elementów sterujących czy informacji o prawach autorskich. Nadaje się też do pełnych ikon i innych elementów nietekstowych. Poniżej tego Lc 15 to minimum dla elementów nietekstowych, które wystarczy zauważyć, np. separatorów o grubości co najmniej 5 px.";
 
 /* APCA 45 */
 "color.apca.45" = "APCA Lc 45 to minimum dla dużego tekstu, np. nagłówków: co najmniej 36 px przy zwykłej grubości lub 24 px pogrubiony.";
@@ -430,6 +436,18 @@
 
 /* WCAG and APCA description */
 "help.basics.standards" = "WCAG 2 podaje współczynnik (AA wymaga 4,5:1 dla tekstu). APCA podaje wartość Lc uwzględniającą rozmiar i grubość, ale nie jest jeszcze standardem.";
+
+/* Reading the WCAG results */
+"help.basics.wcag.title" = "Wyniki WCAG";
+
+/* What the WCAG badges check */
+"help.basics.wcag" = "AA i AAA to poziomy WCAG 2 z kryteriów 1.4.3 i 1.4.6. LG oznacza duży tekst: 18 pt lub więcej albo 14 pt pogrubiony. Test 3:1 obejmuje też interfejs i grafiki (1.4.11).";
+
+/* Reading the APCA results */
+"help.basics.apca.title" = "Wyniki APCA";
+
+/* What the APCA badges check */
+"help.basics.apca" = "Każdy test to minimalne Lc: Podstawowy 30 dla tekstów zastępczych i ikon, Nagłówek 45 dla dużego tekstu, Tytuł 60 dla śródtytułów i podpisów, Tekst 75 dla tekstu głównego.";
 
 /* Ways to pick a colour */
 "help.basics.pickers.title" = "Sposoby wybierania koloru";

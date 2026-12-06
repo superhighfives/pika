@@ -179,16 +179,22 @@
 "color.background" = "背景色";
 
 /* WCAG 3:1 */
-"color.wcag.30" = "WCAG 2 級別 AA 要求大文本（18pt / ~24px）或粗體文本（14pt / ~18.6px），以及非文本內容（如 UI）的對比度至少為 3:1。";
+"color.wcag.30" = "對比度需至少為 3:1。WCAG 2 成功準則 1.4.3 對比度（最低），AA 級，適用於大文字：18pt（24px）以上，或 14pt（18.66px）以上粗體。也適用於成功準則 1.4.11 非文字對比度，AA 級，用於介面元件和圖形。";
 
 /* WCAG 4.5:1 */
-"color.wcag.45" = "WCAG 2 級別 AA 要求普通文本的對比度至少為 4.5:1。WCAG 2 級別 AAA 要求大文本（18pt / ~24px）或粗体文本（14pt / ~18.6px）的對比度至少為 4.5:1。";
+"color.wcag.45" = "對比度需至少為 4.5:1。WCAG 2 成功準則 1.4.3 對比度（最低），AA 級，適用於一般文字；以及成功準則 1.4.6 對比度（增強），AAA 級，適用於大文字：18pt（24px）以上，或 14pt（18.66px）以上粗體。";
+
+/* WCAG 4.5:1, normal text only (AA) */
+"color.wcag.45.normal" = "對比度需至少為 4.5:1。WCAG 2 成功準則 1.4.3 對比度（最低），AA 級，適用於一般文字。";
+
+/* WCAG 4.5:1, large text only (AAA) */
+"color.wcag.45.large" = "對比度需至少為 4.5:1。WCAG 2 成功準則 1.4.6 對比度（增強），AAA 級，適用於大文字：18pt（24px）以上，或 14pt（18.66px）以上粗體。";
 
 /* WCAG 7:1 */
-"color.wcag.70" = "WCAG 2 級別 AAA 要求普通文本的對比度至少為 7:1。";
+"color.wcag.70" = "對比度需至少為 7:1。WCAG 2 成功準則 1.4.6 對比度（增強），AAA 級，適用於一般文字。";
 
 /* APCA 30 */
-"color.apca.30" = "APCA Lc 30 是任何文本的絕對最低對比度，且僅適用於不需要流暢閱讀的文本，例如佔位符、禁用的控制項和版權聲明。也適用於實心圖示和其他非文本內容。";
+"color.apca.30" = "APCA Lc 30 是任何文本的絕對最低對比度，且僅適用於不需要流暢閱讀的文本，例如佔位符、禁用的控制項和版權聲明。也適用於實心圖示和其他非文本內容。低於此值時，Lc 15 是只需能被察覺的非文字元素（如至少 5px 粗的分隔線）的最低對比度。";
 
 /* APCA 45 */
 "color.apca.45" = "APCA Lc 45 是大文本（如大標題）的最低對比度：常規粗細至少 36px，或粗體至少 24px。";
@@ -430,6 +436,18 @@
 
 /* WCAG and APCA description */
 "help.basics.standards" = "WCAG 2 以比例表示（AA 要求文字至少 4.5:1）。APCA 給出考慮文字大小和粗細的 Lc 值，但目前還不是正式標準。";
+
+/* Reading the WCAG results */
+"help.basics.wcag.title" = "WCAG 結果";
+
+/* What the WCAG badges check */
+"help.basics.wcag" = "AA 和 AAA 是 WCAG 2 的級別，來自成功準則 1.4.3 和 1.4.6。LG 表示大文字：18pt 以上，或 14pt 以上粗體。3:1 檢查也適用於介面和圖形（1.4.11）。";
+
+/* Reading the APCA results */
+"help.basics.apca.title" = "APCA 結果";
+
+/* What the APCA badges check */
+"help.basics.apca" = "每項檢查都是一個最低 Lc 值：基準 30 適用於佔位符和圖示，標題 45 適用於大文字，副標題 60 適用於副標題和說明文字，內文 75 適用於內文。";
 
 /* Ways to pick a colour */
 "help.basics.pickers.title" = "選取顏色的方式";
