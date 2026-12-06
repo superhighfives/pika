@@ -236,6 +236,10 @@ extension Eyedropper {
         ColorSpacePreference.followDisplay(ColorSpacePreference.screen(containing: NSEvent.mouseLocation))
         let normalizedColor = selectedColor.usingColorSpace(.extendedSRGB) ?? selectedColor
 
+        if Defaults[.playSoundOnPick] {
+            Defaults[.pickSound].play()
+        }
+
         // The custom loupe already shows the colour live during the pick, so the
         // post-pick overlay is redundant when it's active.
         if Defaults[.showColorOverlay], !useCustom {

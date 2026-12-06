@@ -63,6 +63,8 @@
 
 /* Automatically copy color to clipboard on pick */
 "preferences.copy.automatic" = "Automatisches Kopieren in die Zwischenablage nach dem Auswählen einer Farbe";
+"preferences.pick.sound" = "Beim Auswählen einer Farbe einen Ton abspielen";
+"preferences.pick.sound.choice" = "Ton";
 
 /* Color Format */
 "preferences.format.title" = "Farbformat";

@@ -63,6 +63,8 @@
 
 /* Automatically copy color to clipboard on pick */
 "preferences.copy.automatic" = "Copiar color automaticamente al portapapeles al seleccionar";
+"preferences.pick.sound" = "Reproducir un sonido al seleccionar";
+"preferences.pick.sound.choice" = "Sonido";
 
 /* Color Format */
 "preferences.format.title" = "Formato de Color";

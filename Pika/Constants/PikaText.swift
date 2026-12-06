@@ -460,6 +460,8 @@ enum PikaText {
         "preferences.copy.automatic",
         comment: "Automatically copy color to clipboard on pick"
     )
+    static let textPlaySound = NSLocalizedString("preferences.pick.sound", comment: "Play a sound on pick")
+    static let textPickSound = NSLocalizedString("preferences.pick.sound.choice", comment: "Sound")
 
     // Color Format
     static let textFormatTitle = NSLocalizedString("preferences.format.title", comment: "Color Format")

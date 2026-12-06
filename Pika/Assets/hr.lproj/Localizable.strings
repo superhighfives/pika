@@ -63,6 +63,8 @@
 
 /* Automatically copy color to clipboard on pick */
 "preferences.copy.automatic" = "Nakon odabira boje automatski kopiraj boju u međuspremnik";
+"preferences.pick.sound" = "Reproduciraj zvuk nakon odabira boje";
+"preferences.pick.sound.choice" = "Zvuk";
 
 /* Color Format */
 "preferences.format.title" = "Format boje";

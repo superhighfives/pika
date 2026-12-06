@@ -63,6 +63,8 @@
 
 /* Automatically copy color to clipboard on pick */
 "preferences.copy.automatic" = "کپی خودکار رنگ در کلیپ‌بورد هنگام برداشتن";
+"preferences.pick.sound" = "پخش صدا هنگام برداشتن";
+"preferences.pick.sound.choice" = "صدا";
 
 /* Color Format */
 "preferences.format.title" = "قالب رنگ";
