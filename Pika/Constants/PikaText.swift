@@ -450,6 +450,13 @@ enum PikaText {
         "preferences.swatches.title",
         comment: "How palette swatches are drawn: \"Aa\" in the pair's colours, or the two colours stacked"
     )
+    static let textPaletteICloudSync = NSLocalizedString(
+        "preferences.palettes.icloud", comment: "Setting: sync saved palettes with iCloud"
+    )
+    static let textPaletteICloudSyncNote = NSLocalizedString(
+        "preferences.palettes.icloud.note",
+        comment: "Note under the Palettes settings: what iCloud sync covers"
+    )
 
     // Copy Settings
     static let textCopyTitle = NSLocalizedString("preferences.copy.title", comment: "Copy Settings")

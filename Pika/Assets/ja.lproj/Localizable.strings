@@ -143,6 +143,8 @@
 "preferences.contrast.standard" = "コントラスト計算基準";
 "preferences.swatches.title" = "パレットのスウォッチ";
 "preferences.swatches.stacked" = "積み重ね";
+"preferences.palettes.icloud" = "パレットをiCloudと同期";
+"preferences.palettes.icloud.note" = "保存したパレットは、同じiCloudアカウントにサインインしているMac間で同期されます。カラー履歴は各Macに残ります。";
 "settings.tab.general" = "一般";
 "settings.tab.picking" = "スポイト";
 "settings.tab.color" = "カラー";

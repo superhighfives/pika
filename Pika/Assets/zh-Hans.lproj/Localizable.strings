@@ -143,6 +143,8 @@
 "preferences.contrast.standard" = "对比度计算标准";
 "preferences.swatches.title" = "调色板色样";
 "preferences.swatches.stacked" = "堆叠";
+"preferences.palettes.icloud" = "通过 iCloud 同步调色板";
+"preferences.palettes.icloud.note" = "已存储的调色板会在登录同一 iCloud 账户的 Mac 之间同步。颜色历史记录保留在每台 Mac 上。";
 "settings.tab.general" = "通用";
 "settings.tab.picking" = "取色";
 "settings.tab.color" = "颜色";

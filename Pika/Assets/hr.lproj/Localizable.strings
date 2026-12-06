@@ -143,6 +143,8 @@
 "preferences.contrast.standard" = "Standard izračuna kontrasta";
 "preferences.swatches.title" = "Uzorci palete";
 "preferences.swatches.stacked" = "Složeno";
+"preferences.palettes.icloud" = "Sinkroniziraj palete s iCloudom";
+"preferences.palettes.icloud.note" = "Spremljene palete sinkroniziraju se između Mac računala prijavljenih na isti iCloud račun. Povijest boja ostaje na svakom Macu.";
 "settings.tab.general" = "Općenito";
 "settings.tab.picking" = "Odabir";
 "settings.tab.color" = "Boja";

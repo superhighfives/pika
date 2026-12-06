@@ -162,6 +162,8 @@
 "preferences.contrast.standard" = "Contrast Calculation Standard";
 "preferences.swatches.title" = "Palette Swatches";
 "preferences.swatches.stacked" = "Stacked";
+"preferences.palettes.icloud" = "Sync palettes with iCloud";
+"preferences.palettes.icloud.note" = "Saved palettes sync between Macs signed in to the same iCloud account. Color history stays on each Mac.";
 "settings.tab.general" = "General";
 "settings.tab.picking" = "Picking";
 "settings.tab.color" = "Color";
