@@ -10,6 +10,9 @@
 		4839FDCB2FE45E1E00691EFC /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 4839FDCA2FE45E1E00691EFC /* AppIcon.icon */; };
 		4839FDCC2FE45E1E00691EFC /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 4839FDCA2FE45E1E00691EFC /* AppIcon.icon */; };
 		CC1100000000000000000200 /* URLSchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC1100000000000000000100 /* URLSchemeHandler.swift */; };
+		CC5100000000000000000200 /* PaletteSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC5100000000000000000100 /* PaletteSync.swift */; };
+		CC5100000000000000000203 /* PaletteSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC5100000000000000000100 /* PaletteSync.swift */; };
+		CC5100000000000000000301 /* PaletteSyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC5100000000000000000300 /* PaletteSyncTests.swift */; };
 		CC1100000000000000000201 /* WindowCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC1100000000000000000101 /* WindowCoordinator.swift */; };
 		CC1100000000000000000202 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC1100000000000000000102 /* StatusBarController.swift */; };
 		CC3000000000000000000101 /* UpdateController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC3000000000000000000100 /* UpdateController.swift */; };
@@ -269,6 +272,8 @@
 /* Begin PBXFileReference section */
 		4839FDCA2FE45E1E00691EFC /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		CC1100000000000000000100 /* URLSchemeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLSchemeHandler.swift; sourceTree = "<group>"; };
+		CC5100000000000000000100 /* PaletteSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaletteSync.swift; sourceTree = "<group>"; };
+		CC5100000000000000000300 /* PaletteSyncTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaletteSyncTests.swift; sourceTree = "<group>"; };
 		CC1100000000000000000101 /* WindowCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowCoordinator.swift; sourceTree = "<group>"; };
 		CC1100000000000000000102 /* StatusBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarController.swift; sourceTree = "<group>"; };
 		CC3000000000000000000100 /* UpdateController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateController.swift; sourceTree = "<group>"; };
@@ -645,6 +650,7 @@
 				CC2000000000000000001F00 /* HelpKeyCapsTests.swift */,
 				CC2000000000000000000A00 /* CGFloatFormatTests.swift */,
 				CC2000000000000000000B00 /* ColorPairTests.swift */,
+				CC5100000000000000000300 /* PaletteSyncTests.swift */,
 				C5B4F83AD6DDFA56F86CA937 /* ExpectedColorTests.swift */,
 				C5881BAD6DC1F23DBCEF9D73 /* EyedroppersHistoryTests.swift */,
 				C57E89F81F89DA8A7FBEBA54 /* ColorSpacePreferenceTests.swift */,
@@ -796,6 +802,7 @@
 			isa = PBXGroup;
 			children = (
 				CC1100000000000000000100 /* URLSchemeHandler.swift */,
+				CC5100000000000000000100 /* PaletteSync.swift */,
 			);
 			name = URLHandling;
 			sourceTree = "<group>";
@@ -1127,6 +1134,7 @@
 				EAD0B713259CFD2000FA2F67 /* Defaults.swift in Sources */,
 				226FD61025A940F90021A67F /* VisualEffect.swift in Sources */,
 				CC1100000000000000000200 /* URLSchemeHandler.swift in Sources */,
+				CC5100000000000000000200 /* PaletteSync.swift in Sources */,
 				CC1100000000000000000201 /* WindowCoordinator.swift in Sources */,
 				CC1100000000000000000202 /* StatusBarController.swift in Sources */,
 				CC3000000000000000000101 /* UpdateController.swift in Sources */,
@@ -1230,6 +1238,7 @@
 				EAE23DD52D032A38005BB270 /* Defaults.swift in Sources */,
 				EAE23DD62D032A38005BB270 /* VisualEffect.swift in Sources */,
 				CC1100000000000000000203 /* URLSchemeHandler.swift in Sources */,
+				CC5100000000000000000203 /* PaletteSync.swift in Sources */,
 				CC1100000000000000000204 /* WindowCoordinator.swift in Sources */,
 				CC1100000000000000000205 /* StatusBarController.swift in Sources */,
 				CC3000000000000000000102 /* UpdateController.swift in Sources */,
@@ -1255,6 +1264,7 @@
 				CC2000000000000000001F01 /* HelpKeyCapsTests.swift in Sources */,
 				CC2000000000000000000A01 /* CGFloatFormatTests.swift in Sources */,
 				CC2000000000000000000B01 /* ColorPairTests.swift in Sources */,
+				CC5100000000000000000301 /* PaletteSyncTests.swift in Sources */,
 				C5D4183CF9E366786AD38BD1 /* ExpectedColorTests.swift in Sources */,
 				C545D5AC3DF1105CEC927A45 /* EyedroppersHistoryTests.swift in Sources */,
 				C5DE3C7F4A4CC1AEA37337A8 /* ColorSpacePreferenceTests.swift in Sources */,
@@ -1473,6 +1483,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_ENTITLEMENTS = Pika/PikaSparkle.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 119;
@@ -1537,7 +1548,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = Pika/Pika.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Pika/PikaMAS.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;

@@ -162,6 +162,8 @@
 "preferences.contrast.standard" = "استاندارد محاسبهٔ کنتراست";
 "preferences.swatches.title" = "نمونه‌های پالت";
 "preferences.swatches.stacked" = "روی هم";
+"preferences.palettes.icloud" = "همگام‌سازی پالت‌ها با iCloud";
+"preferences.palettes.icloud.note" = "پالت‌های ذخیره‌شده بین مک‌هایی که با یک حساب iCloud وارد شده‌اند همگام می‌شوند. تاریخچهٔ رنگ‌ها روی هر مک باقی می‌ماند.";
 "settings.tab.general" = "عمومی";
 "settings.tab.picking" = "انتخاب رنگ";
 "settings.tab.color" = "رنگ";

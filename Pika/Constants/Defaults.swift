@@ -158,6 +158,10 @@ extension Defaults.Keys {
         Palette(id: UUID(), name: nil, pairs: [], createdAt: Date()),
     ])
     static let activePaletteIndex = Key<Int>("activePaletteIndex", default: 0)
+    /// Syncs saved palettes through iCloud. See `PaletteSync`.
+    static let syncPalettesWithICloud = Key<Bool>("syncPalettesWithICloud", default: false)
+    /// The palettes as last synced, with when each changed: a `PaletteSyncState` as JSON.
+    static let paletteSyncState = Key<Data>("paletteSyncState", default: Data())
     static let undoStack = Key<[[ColorPair]]>("undoStack", default: [])
     static let redoStack = Key<[[ColorPair]]>("redoStack", default: [])
     static let historyDrawerVisible = Key<Bool>("historyDrawerVisible", default: false)
