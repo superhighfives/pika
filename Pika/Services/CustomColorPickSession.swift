@@ -74,6 +74,11 @@ final class CustomColorPickSession: ColorPickSession {
         }
     }
 
+    /// Set when this launch asked for Screen Recording and wasn't granted it yet. A grant only
+    /// takes effect after a relaunch, so until then the Pro picker being unavailable isn't a
+    /// revoke: picks fall back to the system sampler, but the choice is kept for the relaunch.
+    static var isAwaitingRelaunch = false
+
     private static var didNotePermissionRevert = false
 
     /// Explains once, per launch, that the picker fell back to the system sampler
@@ -186,6 +191,18 @@ final class PickerLoupeController {
         previewsIntoApp: Bool = true,
         completion: @escaping (NSColor?) -> Void
     ) {
+        // A pick can start while another is live: ⌘D and the global shortcuts pass through the
+        // event tap, and a pika:// link arrives as an Apple event. Cancel the old one first, so
+        // its caller hears back once, as `ColorPickSession` promises. Replacing its completion
+        // silently left Check a Color's Pick button disabled, and a pair pick's
+        // `pendingChainCommit` set, until relaunch.
+        if let superseded = self.completion {
+            if let previewOriginal { targetEyedropper?.set(previewOriginal) }
+            previewOriginal = nil
+            self.completion = nil
+            superseded(nil)
+        }
+
         pickGeneration += 1
         resetRefinement()
         self.completion = completion
@@ -354,10 +371,12 @@ final class PickerLoupeController {
         }
         isCommitting = true
         refineTask?.cancel()
+        let generation = pickGeneration
         Task { @MainActor in
             let refined = await self.refine(refinement)
+            // Cancelled while reading, or replaced by a new pick: that pick isn't ours to finish.
+            guard generation == self.pickGeneration, self.completion != nil else { return }
             self.isCommitting = false
-            guard self.completion != nil else { return } // cancelled while reading
             self.finish(with: refined ?? self.viewModel.sampleColor)
         }
     }
