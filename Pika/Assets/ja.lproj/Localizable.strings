@@ -63,6 +63,8 @@
 
 /* Automatically copy color to clipboard on pick */
 "preferences.copy.automatic" = "ピック時に自動でクリップボードにコピー";
+"preferences.pick.sound" = "ピック時にサウンドを再生";
+"preferences.pick.sound.choice" = "サウンド";
 
 /* Color Format */
 "preferences.format.title" = "カラーフォーマット";

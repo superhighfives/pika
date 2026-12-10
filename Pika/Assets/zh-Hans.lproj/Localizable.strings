@@ -63,6 +63,8 @@
 
 /* Automatically copy color to clipboard on pick */
 "preferences.copy.automatic" = "选择颜色后自动复制到剪贴板";
+"preferences.pick.sound" = "选择颜色时播放声音";
+"preferences.pick.sound.choice" = "声音";
 
 /* Color Format */
 "preferences.format.title" = "颜色格式";

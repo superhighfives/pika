@@ -94,6 +94,24 @@ enum LoupeTheme: String, Codable, CaseIterable, Equatable {
     }
 }
 
+/// A macOS system sound played when a colour is picked (#68). The raw value is the
+/// sound's name in /System/Library/Sounds, which `NSSound(named:)` finds, sandboxed or not.
+enum PickSound: String, Codable, CaseIterable, Equatable {
+    case pop = "Pop"
+    case tink = "Tink"
+    case bottle = "Bottle"
+    case glass = "Glass"
+    case morse = "Morse"
+    case purr = "Purr"
+
+    func play() {
+        guard let sound = NSSound(named: rawValue) else { return }
+        // Restart rather than queue when picks come in quick succession (a chained pair).
+        sound.stop()
+        sound.play()
+    }
+}
+
 enum AppMode: String, Codable, CaseIterable {
     case menubar = "preferences.app.mode.menubar"
     case regular = "preferences.app.mode.regular"
@@ -134,6 +152,8 @@ extension Defaults.Keys {
     static let pickerStyle = Key<PickerStyle>("pickerStyle", default: .system)
     static let loupeTheme = Key<LoupeTheme>("loupeTheme", default: .lens)
     static let copyColorOnPick = Key<Bool>("copyColorOnPick", default: false)
+    static let playSoundOnPick = Key<Bool>("playSoundOnPick", default: false)
+    static let pickSound = Key<PickSound>("pickSound", default: .pop)
     static let hideMenuBarIcon = Key<Bool>("hideMenuBarIcon", default: false)
     static let betaUpdates = Key<Bool>("betaUpdates", default: false)
     static let combineCompliance = Key<Bool>("combineCompliance", default: false)
