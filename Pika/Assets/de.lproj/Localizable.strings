@@ -161,14 +161,10 @@
 /* Contrast ratio */
 "color.ratio" = "Kontrast";
 
-/* Contrast ratio is a measure of the difference in perceived brightness between two colors, used to calculate the contrast ratio. */
-"color.ratio.description" = "Das Kontrastverhältnis ist ein Maß für den wahrgenommenen Helligkeitsunterschied zwischen zwei Farben, mit dem das Kontrastverhältnis berechnet wird.";
 
 /* Contrast Value (Lc) */
 "color.lc" = "Kontrast (Lc)";
 
-/* Lightness contrast (Lc) is a measure of the lightness difference between two colors, used to calculate the contrast value. */
-"color.lc.description" = "Der Helligkeitskontrast (Lc) ist ein Maß für den Helligkeitsunterschied zwischen zwei Farben, mit dem der Kontrastwert berechnet wird.";
 
 /* WCAG Compliance */
 "color.wcag" = "WCAG-Konformität";
@@ -182,26 +178,14 @@
 /* Background */
 "color.background" = "Hintergrund";
 
-/* WCAG 3:1 */
-"color.wcag.30" = "WCAG 2-Level AA erfordert ein Kontrastverhältnis von mindestens 3:1 für großen (18pt / ~24px) oder fetten (14pt / ~18.6px) Text und für Nicht-Text-Inhalte wie UI.";
 
-/* WCAG 4.5:1 */
-"color.wcag.45" = "WCAG 2-Level AA erfordert ein Kontrastverhältnis von mindestens 4,5:1 für normalen Text. WCAG 2-Level AAA erfordert mindestens 4,5:1 für großen (18pt / ~24px) oder fetten (14pt / ~18.6px) Text.";
 
-/* WCAG 7:1 */
-"color.wcag.70" = "WCAG 2-Level AAA erfordert ein Kontrastverhältnis von mindestens 7:1 für normalen Text.";
 
-/* APCA 30 */
-"color.apca.30" = "APCA Lc 30 ist das absolute Minimum für jeden Text, und nur für Text, der nicht flüssig gelesen werden muss, wie Platzhalter, deaktivierte Elemente und Copyright-Hinweise. Eignet sich auch für flächige Symbole und andere Nicht-Text-Inhalte.";
 
-/* APCA 45 */
-"color.apca.45" = "APCA Lc 45 ist das Minimum für großen Text wie Überschriften: mindestens 36px in normaler Stärke oder 24px fett.";
 
-/* APCA 60 */
-"color.apca.60" = "APCA Lc 60 ist das Minimum für Inhaltstext, der kein Fließtext ist, wie Zwischenüberschriften und Bildunterschriften: mindestens 24px in normaler Stärke oder 16px fett.";
 
-/* APCA 75 */
-"color.apca.75" = "APCA Lc 75 ist das Minimum für Fließtext: mindestens 18px in normaler Stärke oder 14px fett. Für längere Texte ist Lc 90 empfehlenswert.";
+
+
 
 /* Baseline */
 "color.apca.baseline" = "Basis";
@@ -434,6 +418,18 @@
 
 /* WCAG and APCA description */
 "help.basics.standards" = "WCAG 2 liefert ein Verhältnis (AA erfordert 4,5:1 für Text). APCA liefert einen Lc-Wert, der Größe und Stärke berücksichtigt, ist aber noch kein Standard.";
+
+/* Reading the WCAG results */
+"help.basics.wcag.title" = "WCAG-Ergebnisse";
+
+/* What the WCAG badges check */
+"help.basics.wcag" = "AA und AAA sind WCAG 2-Level aus den Erfolgskriterien 1.4.3 und 1.4.6. LG steht für großen Text: ab 18pt oder ab 14pt fett. Die 3:1-Prüfung gilt auch für Bedienelemente und Grafiken (1.4.11).";
+
+/* Reading the APCA results */
+"help.basics.apca.title" = "APCA-Ergebnisse";
+
+/* What the APCA badges check */
+"help.basics.apca" = "Jede Prüfung ist ein Lc-Minimum: Basis 30 für Platzhalter und Symbole, Überschrift 45 für großen Text, Titel 60 für Zwischenüberschriften und Bildunterschriften, Fließtext 75 für Fließtext.";
 
 /* Ways to pick a colour */
 "help.basics.pickers.title" = "So wählen Sie eine Farbe aus";

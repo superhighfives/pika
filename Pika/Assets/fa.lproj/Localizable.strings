@@ -180,14 +180,10 @@
 /* Contrast ratio */
 "color.ratio" = "کنتراست";
 
-/* Contrast ratio is a measure of the difference in perceived brightness between two colors, used to calculate the contrast ratio. */
-"color.ratio.description" = "نسبت کنتراست معیاری برای سنجش تفاوت روشنایی ادراک‌شده میان دو رنگ است که برای محاسبهٔ نسبت کنتراست استفاده می‌شود.";
 
 /* Contrast Value (Lc) */
 "color.lc" = "کنتراست (Lc)";
 
-/* Lightness contrast (Lc) is a measure of the lightness difference between two colors, used to calculate the contrast value. */
-"color.lc.description" = "کنتراست روشنایی (Lc) معیاری برای سنجش تفاوت روشنایی بین دو رنگ است که برای محاسبهٔ مقدار کنتراست استفاده می‌شود.";
 
 /* WCAG Compliance */
 "color.wcag" = "انطباق با WCAG";
@@ -207,26 +203,14 @@
 /* Outside the display's color range */
 "color.gamut.outside" = "نمایشگر شما قادر به نمایش این رنگ نیست، بنابراین نمونه نزدیک‌ترین رنگ ممکن را نشان می‌دهد. Lab و OKLCH مقدار دقیقی را که وارد کرده‌اید حفظ می‌کنند؛ Hex و RGB نزدیک‌ترین رنگ را نشان می‌دهند.";
 
-/* WCAG 3:1 */
-"color.wcag.30" = "سطح AA در WCAG 2 نیازمند نسبت کنتراست حداقل 3:1 برای متن‌های بزرگ (18pt / ~24px) یا ضخیم (14pt / ~18.6px) و برای محتوای غیرمتنی مانند رابط کاربری است.";
 
-/* WCAG 4.5:1 */
-"color.wcag.45" = "سطح AA در WCAG 2 نیازمند نسبت کنتراست حداقل 4.5:1 برای متن عادی است. سطح AAA در WCAG 2 نیازمند حداقل 4.5:1 برای متن بزرگ (18pt / ~24px) یا ضخیم (14pt / ~18.6px) است.";
 
-/* WCAG 7:1 */
-"color.wcag.70" = "سطح AAA در WCAG 2 نیازمند نسبت کنتراست حداقل 7:1 برای متن عادی است.";
 
-/* APCA 30 */
-"color.apca.30" = "مقدار APCA >= 30 حداقل کنتراست برای متن پایه و محتوای غیرمتنی است. مناسب برای متن‌های بزرگ‌تر، متن‌های جای‌نگهدار و عناصر غیرفعال.";
 
-/* APCA 45 */
-"color.apca.45" = "مقدار APCA >= 45 حداقل کنتراست برای متن تیتر است. مناسب برای عنوان‌های بزرگ، عناصر ناوبری و اجزای مهم رابط کاربری.";
 
-/* APCA 60 */
-"color.apca.60" = "مقدار APCA >= 60 حداقل کنتراست برای متن عنوان است. مناسب برای زیرعنوان‌ها، زیرنویس‌ها و محتوای ثانویه‌ای که باید به‌وضوح خوانا باشد.";
 
-/* APCA 75 */
-"color.apca.75" = "مقدار APCA >= 75 حداقل کنتراست برای متن بدنه است. مناسب برای محتوای اصلی، متن با اندازهٔ عادی و مطالب طولانی برای خواندن.";
+
+
 
 /* Baseline */
 "color.apca.baseline" = "پایه";
@@ -462,6 +446,18 @@
 
 /* WCAG and APCA description */
 "help.basics.standards" = "استاندارد WCAG 2 یک نسبت ارائه می‌دهد (سطح AA برای متن به 4.5:1 نیاز دارد). روش APCA مقدار Lc را ارائه می‌دهد که اندازه و ضخامت قلم را در نظر می‌گیرد، اما هنوز استاندارد نشده است.";
+
+/* Reading the WCAG results */
+"help.basics.wcag.title" = "نتایج WCAG";
+
+/* What the WCAG badges check */
+"help.basics.wcag" = "سطوح AA و AAA در WCAG 2 از معیارهای موفقیت 1.4.3 و 1.4.6 می‌آیند. LG یعنی متن بزرگ: 18pt یا بزرگ‌تر، یا 14pt ضخیم. بررسی 3:1 رابط کاربری و گرافیک‌ها را هم پوشش می‌دهد (1.4.11).";
+
+/* Reading the APCA results */
+"help.basics.apca.title" = "نتایج APCA";
+
+/* What the APCA badges check */
+"help.basics.apca" = "هر بررسی یک حداقل Lc است: پایه 30 برای متن جای‌نگهدار و آیکون‌ها، تیتر 45 برای متن بزرگ، عنوان 60 برای زیرعنوان‌ها و زیرنویس‌ها، و بدنه 75 برای متن بدنه.";
 
 /* Ways to pick a colour */
 "help.basics.pickers.title" = "روش‌های برداشتن رنگ";

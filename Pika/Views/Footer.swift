@@ -47,7 +47,6 @@ private struct FooterRow: View {
                     HStack(spacing: 2.0) {
                         Text(contrastRatioString)
                             .font(.system(size: 18))
-                            .help(PikaText.textColorRatioDescription)
                             .fixedSize()
                         HStack(spacing: 1.0) {
                             Text(":")
@@ -63,7 +62,6 @@ private struct FooterRow: View {
                 } else {
                     Text(contrastRatioString)
                         .font(.system(size: 18))
-                        .help(PikaText.textLightnessContrastValueDescription)
                         .fixedSize()
                 }
             }
@@ -90,19 +88,22 @@ private struct FooterRow: View {
 
 private struct CompactBadge: View {
     var title: String
+    var large = false
     var isCompliant: Bool
-    var tooltip: String
 
     var body: some View {
         HStack(alignment: .center, spacing: 2.0) {
             IconImage(name: isCompliant ? "checkmark.circle.fill" : "xmark.circle", resizable: true)
                 .frame(width: 12.0, height: 12.0)
-            Text(title)
+                // Otherwise VoiceOver reads the symbol's own name, as in `ComplianceToggle`.
+                .accessibilityLabel(isCompliant ? PikaText.textColorPass : PikaText.textColorFail)
+            Text(large ? "\(title) \(PikaText.textColorLargeAbbr)" : title)
                 .font(.system(size: 11, weight: .medium))
                 .fixedSize()
+                // VoiceOver would spell out the abbreviation ("L G"); read the word.
+                .accessibilityLabel(large ? "\(title) \(PikaText.textColorLarge)" : title)
         }
         .foregroundStyle(isCompliant ? Color.primary : Color.secondary.opacity(0.5))
-        .help(tooltip)
     }
 }
 
@@ -137,22 +138,21 @@ private struct CompactBothFooter: View {
                             .fixedSize()
                     }
                 }
-                .help(PikaText.textColorRatioDescription)
 
                 Spacer()
 
                 if combineCompliance {
                     HStack(spacing: 10.0) {
-                        CompactBadge(title: "AA LG", isCompliant: wcag.ratio30, tooltip: PikaText.textColorWCAG30)
-                        CompactBadge(title: "AA/AAA LG", isCompliant: wcag.ratio45, tooltip: PikaText.textColorWCAG45)
-                        CompactBadge(title: "AAA", isCompliant: wcag.ratio70, tooltip: PikaText.textColorWCAG70)
+                        CompactBadge(title: "AA", large: true, isCompliant: wcag.ratio30)
+                        CompactBadge(title: "AA/AAA", large: true, isCompliant: wcag.ratio45)
+                        CompactBadge(title: "AAA", isCompliant: wcag.ratio70)
                     }
                 } else {
                     HStack(spacing: 10.0) {
-                        CompactBadge(title: "AA", isCompliant: wcag.ratio45, tooltip: PikaText.textColorWCAG45)
-                        CompactBadge(title: "AAA", isCompliant: wcag.ratio70, tooltip: PikaText.textColorWCAG70)
-                        CompactBadge(title: "AA LG", isCompliant: wcag.ratio30, tooltip: PikaText.textColorWCAG30)
-                        CompactBadge(title: "AAA LG", isCompliant: wcag.ratio45, tooltip: PikaText.textColorWCAG45)
+                        CompactBadge(title: "AA", isCompliant: wcag.ratio45)
+                        CompactBadge(title: "AAA", isCompliant: wcag.ratio70)
+                        CompactBadge(title: "AA", large: true, isCompliant: wcag.ratio30)
+                        CompactBadge(title: "AAA", large: true, isCompliant: wcag.ratio45)
                     }
                 }
             }
@@ -168,16 +168,15 @@ private struct CompactBothFooter: View {
 
                 Text(foreground.color.toAPCAcontrastValue(with: background.color))
                     .font(.system(size: 13, weight: .medium))
-                    .help(PikaText.textLightnessContrastValueDescription)
                     .fixedSize()
 
                 Spacer()
 
                 HStack(spacing: 10.0) {
-                    CompactBadge(title: PikaText.textAPCABaseline, isCompliant: abs(apca.value) >= 30, tooltip: PikaText.textColorAPCA30)
-                    CompactBadge(title: PikaText.textAPCAHeadline, isCompliant: abs(apca.value) >= 45, tooltip: PikaText.textColorAPCA45)
-                    CompactBadge(title: PikaText.textAPCATitle, isCompliant: abs(apca.value) >= 60, tooltip: PikaText.textColorAPCA60)
-                    CompactBadge(title: PikaText.textAPCABody, isCompliant: abs(apca.value) >= 75, tooltip: PikaText.textColorAPCA75)
+                    CompactBadge(title: PikaText.textAPCABaseline, isCompliant: abs(apca.value) >= 30)
+                    CompactBadge(title: PikaText.textAPCAHeadline, isCompliant: abs(apca.value) >= 45)
+                    CompactBadge(title: PikaText.textAPCATitle, isCompliant: abs(apca.value) >= 60)
+                    CompactBadge(title: PikaText.textAPCABody, isCompliant: abs(apca.value) >= 75)
                 }
             }
         }
@@ -198,32 +197,46 @@ struct Footer: View {
     /// band across the window.
     var floating: Bool = false
 
+    @State private var isHovering = false
+
     var body: some View {
-        Group {
-            if contrastStandard == .both {
-                CompactBothFooter(
-                    foreground: foreground,
-                    background: background
-                )
-                .frame(maxHeight: 50.0)
-            } else {
-                FooterRow(
-                    kind: contrastStandard == .wcag ? .wcag : .apca,
-                    foreground: foreground,
-                    background: background,
-                    combineCompliance: combineCompliance,
-                    showsCompliance: showsCompliance
-                )
-                .frame(maxHeight: 50.0)
+        HStack(spacing: 12.0) {
+            Group {
+                if contrastStandard == .both {
+                    CompactBothFooter(
+                        foreground: foreground,
+                        background: background
+                    )
+                    .frame(maxHeight: 50.0)
+                } else {
+                    FooterRow(
+                        kind: contrastStandard == .wcag ? .wcag : .apca,
+                        foreground: foreground,
+                        background: background,
+                        combineCompliance: combineCompliance,
+                        showsCompliance: showsCompliance
+                    )
+                    .frame(maxHeight: 50.0)
+                }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            // Only the dense "both" view can overflow (its badges pack right against a Spacer);
+            // when narrow they spill past the edge and clip, short of the help button, rather
+            // than compressing the value. WCAG/APCA instead drop their badges outright (see
+            // `showsCompliance`), so nothing there overflows and the clip is a harmless no-op.
+            .clipped()
+
+            // One way in to what the results mean: Help's first cards explain contrast, the
+            // two standards and every badge.
+            // Shown while the pointer is over the bar, so it doesn't crowd the results. It keeps
+            // its space, so the badges don't shift, and VoiceOver still finds it.
+            HelpLink {
+                NSApp.sendAction(#selector(AppDelegate.openHelpWindow), to: nil, from: nil)
+            }
+            .opacity(isHovering ? 1 : 0)
+            .allowsHitTesting(isHovering)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 12.0)
-        // Only the dense "both" view can overflow (its badges pack right against a Spacer);
-        // when narrow they spill past the edge and clip rather than compressing the value.
-        // WCAG/APCA instead drop their badges outright (see `showsCompliance`), so nothing
-        // there overflows and the clip is a harmless no-op for them.
-        .clipped()
         .modify { footer in
             if floating {
                 footer
@@ -247,6 +260,14 @@ struct Footer: View {
                 footer.background(AdaptivePanelBackground())
             }
         }
+        // Continuous rather than `.onHover`, which re-fires as content mounts under the cursor.
+        .onContinuousHover { phase in
+            switch phase {
+            case .active: isHovering = true
+            case .ended: isHovering = false
+            }
+        }
+        .animation(.easeInOut(duration: 0.15), value: isHovering)
     }
 
     static let floatingCornerRadius: CGFloat = 14

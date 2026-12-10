@@ -3,7 +3,6 @@ import SwiftUI
 struct ComplianceToggle: View {
     var title: String
     var isCompliant: Bool
-    var tooltip: String
     var large: Bool = false
     var combined: Bool = false
     var size: ComplianceToggleGroup.Sizes
@@ -24,23 +23,24 @@ struct ComplianceToggle: View {
 
             if combined {
                 if large {
-                    Text(size == .small
-                        ? NSLocalizedString("color.wcag.large.abbr", comment: "LG")
-                        : NSLocalizedString("color.wcag.large", comment: "Large")
-                    ).modify {
-                        if size == .small {
-                            $0
-                                .fixedSize()
-                                .font(.system(size: 10.0))
-                                .padding(.bottom, 2.0)
-                        } else {
-                            $0
+                    Text(size == .small ? PikaText.textColorLargeAbbr : PikaText.textColorLarge)
+                        // VoiceOver would spell out the abbreviation ("L G"); read the word.
+                        .accessibilityLabel(PikaText.textColorLarge)
+                        .modify {
+                            if size == .small {
+                                $0
+                                    .fixedSize()
+                                    .font(.system(size: 10.0))
+                                    .padding(.bottom, 2.0)
+                            } else {
+                                $0
+                            }
                         }
-                    }
                 }
             } else {
                 if large, size == .small {
                     Text(PikaText.textColorLargeAbbr)
+                        .accessibilityLabel(PikaText.textColorLarge)
                         .fixedSize()
                         .font(.system(size: 10.0))
                         .padding(.bottom, 2.0)
@@ -49,12 +49,11 @@ struct ComplianceToggle: View {
         }
         .foregroundStyle(isCompliant ? .primary
             : .secondary)
-        .help(tooltip)
     }
 }
 
 struct ComplianceToggle_Previews: PreviewProvider {
     static var previews: some View {
-        ComplianceToggle(title: "AA", isCompliant: true, tooltip: "Help text", size: .full)
+        ComplianceToggle(title: "AA", isCompliant: true, size: .full)
     }
 }

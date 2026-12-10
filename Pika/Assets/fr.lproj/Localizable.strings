@@ -161,14 +161,10 @@
 /* Contrast ratio */
 "color.ratio" = "Contraste";
 
-/* Contrast ratio is a measure of the difference in perceived brightness between two colors, used to calculate the contrast ratio. */
-"color.ratio.description" = "Le rapport de contraste est une mesure de la différence de luminosité perçue entre deux couleurs, utilisée pour calculer le rapport de contraste.";
 
 /* Contrast Value (Lc) */
 "color.lc" = "Contraste (Lc)";
 
-/* Lightness contrast (Lc) is a measure of the lightness difference between two colors, used to calculate the contrast value. */
-"color.lc.description" = "Le contraste de luminosité (Lc) est une mesure de la différence de luminosité entre deux couleurs, utilisée pour calculer la valeur de contraste.";
 
 /* WCAG Compliance */
 "color.wcag" = "Conformité WCAG";
@@ -182,26 +178,14 @@
 /* Background */
 "color.background" = "Arrière-plan";
 
-/* WCAG 3:1 */
-"color.wcag.30" = "Le niveau WCAG 2 AA Large requiert un contraste d'au moins 3:1 pour un text large (18pt / ~24px) ou en gras (14pt / ~18.6px), et pour les contenus différents d'un texte liés à l'interface utilisateur.";
 
-/* WCAG 4.5:1 */
-"color.wcag.45" = "Le niveau WCAG 2 AA requiert un contraste d'au moins 4.5:1 pour un texte normal. Le niveau WCAG 2 AAA Large requiert au moins un contraste de 4.5:1 pour un text large (18pt / ~24px) ou en gras (14pt / ~18.6px).";
 
-/* WCAG 7:1 */
-"color.wcag.70" = "Le niveau WCAG 2 AAA requiert un contraste d'au moins 7:1 pour un texte normal.";
 
-/* APCA 30 */
-"color.apca.30" = "APCA Lc 30 est le minimum absolu pour tout texte, et seulement pour un texte qui n’a pas besoin d’être lu de façon fluide, comme les textes indicatifs, les commandes désactivées et les mentions de copyright. Convient aussi aux icônes pleines et aux autres contenus non textuels.";
 
-/* APCA 45 */
-"color.apca.45" = "APCA Lc 45 est le minimum pour le texte large comme les gros titres : au moins 36px en graisse normale, ou 24px en gras.";
 
-/* APCA 60 */
-"color.apca.60" = "APCA Lc 60 est le minimum pour le texte de contenu autre que le corps de texte, comme les sous-titres et les légendes : au moins 24px en graisse normale, ou 16px en gras.";
 
-/* APCA 75 */
-"color.apca.75" = "APCA Lc 75 est le minimum pour le corps de texte : au moins 18px en graisse normale, ou 14px en gras. Lc 90 est préférable pour les longs passages.";
+
+
 
 /* Baseline */
 "color.apca.baseline" = "Base";
@@ -434,6 +418,18 @@
 
 /* WCAG and APCA description */
 "help.basics.standards" = "WCAG 2 donne un rapport (AA exige 4.5:1 pour le texte). APCA, qui n’est pas encore une norme, donne une valeur Lc tenant compte de la taille et de la graisse.";
+
+/* Reading the WCAG results */
+"help.basics.wcag.title" = "Résultats WCAG";
+
+/* What the WCAG badges check */
+"help.basics.wcag" = "AA et AAA sont des niveaux WCAG 2, issus des critères 1.4.3 et 1.4.6. LG désigne le texte large : 18pt ou plus, ou 14pt en gras. Le test 3:1 couvre aussi l’interface et les graphiques (1.4.11).";
+
+/* Reading the APCA results */
+"help.basics.apca.title" = "Résultats APCA";
+
+/* What the APCA badges check */
+"help.basics.apca" = "Chaque test est un Lc minimum : Base 30 pour les textes indicatifs et les icônes, En-tête 45 pour le texte large, Titre 60 pour les sous-titres et les légendes, et Corps 75 pour le corps de texte.";
 
 /* Ways to pick a colour */
 "help.basics.pickers.title" = "Façons de choisir une couleur";

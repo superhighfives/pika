@@ -161,14 +161,10 @@
 /* Contrast ratio */
 "color.ratio" = "Kontrast";
 
-/* Contrast ratio is a measure of the difference in perceived brightness between two colors, used to calculate the contrast ratio. */
-"color.ratio.description" = "Omjer kontrasta je mjera razlike u percipiranoj svjetlini između dviju boja i koristi se za izračun omjera kontrasta.";
 
 /* Contrast Value (Lc) */
 "color.lc" = "Kontrast (Lc)";
 
-/* Lightness contrast (Lc) is a measure of the lightness difference between two colors, used to calculate the contrast value. */
-"color.lc.description" = "Kontrast svjetline je mjera razlike u svjetlini između dviju boja i koristi se za izračun vrijednosti kontrasta.";
 
 /* WCAG Compliance */
 "color.wcag" = "WCAG pristupačnost";
@@ -182,26 +178,14 @@
 /* Background */
 "color.background" = "Boja pozadine";
 
-/* WCAG 3:1 */
-"color.wcag.30" = "WCAG 2 razina AA zahtijeva omjer kontrasta od barem 3:1 za veliki tekst (18 pt / ~24 px) ili za podebljani tekst (14 pt / ~18,6 px) te za netekstualni sadržaj poput korisničkog sučelja.";
 
-/* WCAG 4.5:1 */
-"color.wcag.45" = "WCAG 2 razina AA zahtijeva omjer kontrasta od barem 4,5:1 za normalan tekst. WCAG 2 razina AAA zahtijeva najmanje 4,5:1 za veliki tekst (18 pt / ~24 px) ili za podebljani tekst (14 pt / ~18,6 px).";
 
-/* WCAG 7:1 */
-"color.wcag.70" = "WCAG 2 razina AAA zahtijeva omjer kontrasta od barem 7:1 za normalan tekst.";
 
-/* APCA 30 */
-"color.apca.30" = "APCA Lc 30 apsolutni je minimum za bilo koji tekst, i to samo za tekst koji ne treba tečno čitati, poput rezerviranih mjesta, deaktiviranih kontrola i napomena o autorskim pravima. Pogodno je i za pune ikone i drugi netekstualni sadržaj.";
 
-/* APCA 45 */
-"color.apca.45" = "APCA Lc 45 minimum je za veliki tekst poput naslova: barem 36 px u običnoj debljini ili 24 px podebljano.";
 
-/* APCA 60 */
-"color.apca.60" = "APCA Lc 60 minimum je za sadržajni tekst koji nije glavni tekst, poput podnaslova i natpisa: barem 24 px u običnoj debljini ili 16 px podebljano.";
 
-/* APCA 75 */
-"color.apca.75" = "APCA Lc 75 minimum je za glavni tekst: barem 18 px u običnoj debljini ili 14 px podebljano. Za duže odlomke preporučuje se Lc 90.";
+
+
 
 /* Baseline */
 "color.apca.baseline" = "Osnovno";
@@ -225,10 +209,10 @@
 "color.wcag.normal" = "Normalno";
 
 /* Large */
-"color.wcag.large" = "Visoko";
+"color.wcag.large" = "Veliko";
 
 /* LG */
-"color.wcag.large.abbr" = "Visoko";
+"color.wcag.large.abbr" = "Vel.";
 
 /* Global shortcut */
 "splash.hotkey" = "Globalni prečac";
@@ -434,6 +418,18 @@
 
 /* WCAG and APCA description */
 "help.basics.standards" = "WCAG 2 daje omjer (AA za tekst traži 4,5:1). APCA daje vrijednost Lc koja uzima u obzir veličinu i debljinu, ali još nije standard.";
+
+/* Reading the WCAG results */
+"help.basics.wcag.title" = "Rezultati WCAG";
+
+/* What the WCAG badges check */
+"help.basics.wcag" = "AA i AAA razine su WCAG 2, iz kriterija 1.4.3 i 1.4.6. Vel. označava veliki tekst: 18 pt ili veći, ili 14 pt podebljano. Provjera 3:1 obuhvaća i sučelje i grafiku (1.4.11).";
+
+/* Reading the APCA results */
+"help.basics.apca.title" = "Rezultati APCA";
+
+/* What the APCA badges check */
+"help.basics.apca" = "Svaka provjera je minimalni Lc: Osnovno 30 za rezervirana mjesta i ikone, Naslov odlomka 45 za veliki tekst, Naslov 60 za podnaslove i natpise, Tekst 75 za glavni tekst.";
 
 /* Ways to pick a colour */
 "help.basics.pickers.title" = "Načini biranja boje";
