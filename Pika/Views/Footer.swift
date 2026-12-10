@@ -100,7 +100,7 @@ private struct CompactBadge: View {
                 .frame(width: 12.0, height: 12.0)
                 // Otherwise VoiceOver reads the symbol's own name, as in `ComplianceToggle`.
                 .accessibilityLabel(isCompliant ? PikaText.textColorPass : PikaText.textColorFail)
-            Text(large ? "\(title) LG" : title)
+            Text(large ? "\(title) \(PikaText.textColorLargeAbbr)" : title)
                 .font(.system(size: 11, weight: .medium))
                 .fixedSize()
                 // VoiceOver would spell out the abbreviation ("L G"); read the word.
