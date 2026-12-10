@@ -193,10 +193,12 @@ extension Eyedropper {
                 self.type == .foreground ? $0.eyedroppers.background.color : $0.eyedroppers.foreground.color
             }
             let useCustom = Defaults[.pickerStyle] == .custom && CustomColorPickSession.isAvailable
-            if Defaults[.pickerStyle] == .custom, !useCustom {
+            if Defaults[.pickerStyle] == .custom, !useCustom, !CustomColorPickSession.isAwaitingRelaunch {
                 // Permission was revoked since the picker was enabled: fall back to
                 // the system sampler for this pick and revert the preference, telling
                 // the user once. A pick must never fail because custom is unavailable.
+                // Not while a grant is waiting on a relaunch: this pick still falls back,
+                // but the choice stays for when the relaunch makes it work.
                 Defaults[.pickerStyle] = .system
                 CustomColorPickSession.notePermissionRevertedOnce()
             }
@@ -204,6 +206,17 @@ extension Eyedropper {
                 ? CustomColorPickSession()
                 : SystemColorPickSession()
             self.activeSession = session
+            // A loupe pick on the other eyedropper is about to be cancelled by this one (see
+            // `PickerLoupeController.begin`). Take over bringing Pika back, as a chained pick
+            // does, so its completion doesn't show the window under this loupe.
+            if useCustom, let eyedroppers = AppDelegate.shared?.eyedroppers {
+                let other = self.type == .foreground ? eyedroppers.background : eyedroppers.foreground
+                if other.activeSession is CustomColorPickSession, other.forceShow {
+                    other.forceShow = false
+                    self.forceShow = true
+                    self.reactivateAfterPick = other.reactivateAfterPick
+                }
+            }
             session.begin(target: self.type, comparison: comparison, willChain: willChain) { selectedColor in
                 if let selectedColor = selectedColor {
                     self.commitPick(selectedColor, chainContrasting: chainContrasting, useCustom: useCustom)
@@ -213,6 +226,10 @@ extension Eyedropper {
                     // Fresh pick cancelled: restore the shadow the sampler suppressed.
                     AppDelegate.shared?.windowCoordinator.setPickingShadowSuppressed(false)
                 }
+
+                // Cancelled because a newer pick on this eyedropper replaced it (see
+                // `PickerLoupeController.begin`): that pick now owns the window and the session.
+                guard self.activeSession === session else { return }
 
                 if self.forceShow {
                     self.forceShow = false
@@ -228,6 +245,9 @@ extension Eyedropper {
 
                 self.activeSession = nil
             }
+            // Beginning may have cancelled a pick it replaced, whose completion restored the
+            // shadow. This pick is still running, so take it away again.
+            AppDelegate.shared?.windowCoordinator.setPickingShadowSuppressed(true)
         }
     }
 
