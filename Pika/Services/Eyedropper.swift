@@ -206,6 +206,17 @@ extension Eyedropper {
                 ? CustomColorPickSession()
                 : SystemColorPickSession()
             self.activeSession = session
+            // A loupe pick on the other eyedropper is about to be cancelled by this one (see
+            // `PickerLoupeController.begin`). Take over bringing Pika back, as a chained pick
+            // does, so its completion doesn't show the window under this loupe.
+            if useCustom, let eyedroppers = AppDelegate.shared?.eyedroppers {
+                let other = self.type == .foreground ? eyedroppers.background : eyedroppers.foreground
+                if other.activeSession is CustomColorPickSession, other.forceShow {
+                    other.forceShow = false
+                    self.forceShow = true
+                    self.reactivateAfterPick = other.reactivateAfterPick
+                }
+            }
             session.begin(target: self.type, comparison: comparison, willChain: willChain) { selectedColor in
                 if let selectedColor = selectedColor {
                     self.commitPick(selectedColor, chainContrasting: chainContrasting, useCustom: useCustom)
