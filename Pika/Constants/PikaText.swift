@@ -25,17 +25,10 @@ enum PikaText {
     static let textColorFail = NSLocalizedString("color.wcag.fail", comment: "Fail")
     static let textColorRatio = NSLocalizedString("color.ratio", comment: "Contrast Ratio")
     // swiftlint:disable:next line_length
-    static let textColorRatioDescription = NSLocalizedString("color.ratio.description", comment: "Contrast ratio is a measure of the difference in perceived brightness between two colors, used to calculate the contrast ratio.")
     static let textLightnessContrastValue = NSLocalizedString("color.lc", comment: "Lightness Contrast Level")
     // swiftlint:disable:next line_length
-    static let textLightnessContrastValueDescription = NSLocalizedString("color.lc.description", comment: "Lightness contrast (Lc) is a measure of the lightness difference between two colors, used to calculate the contrast value.")
     static let textColorWCAG = NSLocalizedString("color.wcag", comment: "WCAG Compliance")
     static let textColorAPCA = NSLocalizedString("color.apca", comment: "APCA Compliance")
-    static let textColorWCAG30 = NSLocalizedString("color.wcag.30", comment: "WCAG 3:1")
-    static let textColorWCAG45 = NSLocalizedString("color.wcag.45", comment: "WCAG 4.5:1")
-    static let textColorWCAG70 = NSLocalizedString("color.wcag.70", comment: "WCAG 7:1")
-    static let textColorWCAG45Normal = NSLocalizedString("color.wcag.45.normal", comment: "WCAG 4.5:1, normal text only (AA)")
-    static let textColorWCAG45Large = NSLocalizedString("color.wcag.45.large", comment: "WCAG 4.5:1, large text only (AAA)")
     static let textColorSwap = NSLocalizedString("color.swap", comment: "Swap")
     static let textColorSwapDetail = NSLocalizedString("color.swap.detail", comment: "Swap colors")
     static let textColorUndo = NSLocalizedString("color.undo", comment: "Undo")
@@ -268,10 +261,6 @@ enum PikaText {
     static let textAPCABody = NSLocalizedString("color.apca.body", comment: "Body Text")
 
     // APCA Tooltips
-    static let textColorAPCA30 = NSLocalizedString("color.apca.30", comment: "APCA ≥30")
-    static let textColorAPCA45 = NSLocalizedString("color.apca.45", comment: "APCA ≥45")
-    static let textColorAPCA60 = NSLocalizedString("color.apca.60", comment: "APCA ≥60")
-    static let textColorAPCA75 = NSLocalizedString("color.apca.75", comment: "APCA ≥75")
 
     // History
     static let textHistoryTitle = NSLocalizedString("history.title", comment: "History")

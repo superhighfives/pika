@@ -157,14 +157,10 @@
 /* Contrast ratio */
 "color.ratio" = "对比度";
 
-/* Contrast ratio is a measure of the difference in perceived brightness between two colors, used to calculate the contrast ratio. */
-"color.ratio.description" = "对比度比例是衡量两种颜色之间感知亮度差异的指标，用于计算对比度比例。";
 
 /* Contrast Value (Lc) */
 "color.lc" = "对比度 (Lc)";
 
-/* Lightness contrast (Lc) is a measure of the lightness difference between two colors, used to calculate the contrast value. */
-"color.lc.description" = "亮度对比度 (Lc) 是衡量两种颜色之间亮度差异的指标，用于计算对比值。";
 
 /* WCAG Compliance */
 "color.wcag" = "符合 WCAG 标准";
@@ -178,32 +174,14 @@
 /* Background */
 "color.background" = "背景色";
 
-/* WCAG 3:1 */
-"color.wcag.30" = "对比度需至少为 3:1。WCAG 2 成功标准 1.4.3 对比度（最低），AA 级，适用于大文本：18pt（24px）及以上，或 14pt（18.66px）及以上粗体。也适用于成功标准 1.4.11 非文本对比度，AA 级，用于界面组件和图形。";
 
-/* WCAG 4.5:1 */
-"color.wcag.45" = "对比度需至少为 4.5:1。WCAG 2 成功标准 1.4.3 对比度（最低），AA 级，适用于普通文本；以及成功标准 1.4.6 对比度（增强），AAA 级，适用于大文本：18pt（24px）及以上，或 14pt（18.66px）及以上粗体。";
 
-/* WCAG 4.5:1, normal text only (AA) */
-"color.wcag.45.normal" = "对比度需至少为 4.5:1。WCAG 2 成功标准 1.4.3 对比度（最低），AA 级，适用于普通文本。";
 
-/* WCAG 4.5:1, large text only (AAA) */
-"color.wcag.45.large" = "对比度需至少为 4.5:1。WCAG 2 成功标准 1.4.6 对比度（增强），AAA 级，适用于大文本：18pt（24px）及以上，或 14pt（18.66px）及以上粗体。";
 
-/* WCAG 7:1 */
-"color.wcag.70" = "对比度需至少为 7:1。WCAG 2 成功标准 1.4.6 对比度（增强），AAA 级，适用于普通文本。";
 
-/* APCA 30 */
-"color.apca.30" = "APCA Lc 30 是任何文本的绝对最低值，且仅适用于无需流畅阅读的文本，例如占位符、已停用的控件和版权声明。也适用于实心图标和其他非文本内容。低于此值时，Lc 15 是只需能被察觉的非文本元素（如至少 5px 粗的分隔线）的最低值。";
 
-/* APCA 45 */
-"color.apca.45" = "APCA Lc 45 是大文本（如标题）的最低值：常规字重至少 36px，或粗体至少 24px。";
 
-/* APCA 60 */
-"color.apca.60" = "APCA Lc 60 是非正文内容文本（如副标题和说明文字）的最低值：常规字重至少 24px，或粗体至少 16px。";
 
-/* APCA 75 */
-"color.apca.75" = "APCA Lc 75 是正文的最低值：常规字重至少 18px，或粗体至少 14px。长篇段落建议使用 Lc 90。";
 
 /* Baseline */
 "color.apca.baseline" = "基准";

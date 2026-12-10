@@ -157,14 +157,10 @@
 /* Contrast ratio */
 "color.ratio" = "コントラスト";
 
-/* Contrast ratio is a measure of the difference in perceived brightness between two colors, used to calculate the contrast ratio. */
-"color.ratio.description" = "コントラスト比は2色間の知覚輝度の差を示す指標で、コントラスト比の計算に使用されます。";
 
 /* Contrast Value (Lc) */
 "color.lc" = "コントラスト（Lc）";
 
-/* Lightness contrast (Lc) is a measure of the lightness difference between two colors, used to calculate the contrast value. */
-"color.lc.description" = "輝度コントラスト（Lc）は2色間の明度差を示す指標で、コントラスト値の計算に使用されます。";
 
 /* WCAG Compliance */
 "color.wcag" = "WCAG準拠";
@@ -178,32 +174,14 @@
 /* Background */
 "color.background" = "背景色";
 
-/* WCAG 3:1 */
-"color.wcag.30" = "コントラスト比3:1以上が必要です。WCAG 2 達成基準 1.4.3 コントラスト (最低限)、レベルAA、大きなテキスト向け：18pt（24px）以上、または14pt（18.66px）以上の太字。達成基準 1.4.11 非テキストのコントラスト、レベルAA（UIコンポーネントとグラフィック）にも該当します。";
 
-/* WCAG 4.5:1 */
-"color.wcag.45" = "コントラスト比4.5:1以上が必要です。WCAG 2 達成基準 1.4.3 コントラスト (最低限)、レベルAA（通常テキスト）、および達成基準 1.4.6 コントラスト (高度)、レベルAAA（大きなテキスト：18pt（24px）以上、または14pt（18.66px）以上の太字）。";
 
-/* WCAG 4.5:1, normal text only (AA) */
-"color.wcag.45.normal" = "コントラスト比4.5:1以上が必要です。WCAG 2 達成基準 1.4.3 コントラスト (最低限)、レベルAA、通常テキスト向け。";
 
-/* WCAG 4.5:1, large text only (AAA) */
-"color.wcag.45.large" = "コントラスト比4.5:1以上が必要です。WCAG 2 達成基準 1.4.6 コントラスト (高度)、レベルAAA、大きなテキスト向け：18pt（24px）以上、または14pt（18.66px）以上の太字。";
 
-/* WCAG 7:1 */
-"color.wcag.70" = "コントラスト比7:1以上が必要です。WCAG 2 達成基準 1.4.6 コントラスト (高度)、レベルAAA、通常テキスト向け。";
 
-/* APCA 30 */
-"color.apca.30" = "APCA Lc 30は、あらゆるテキストに対する絶対的な最小値です。プレースホルダー、無効化されたコントロール、著作権表示など、すらすらと読む必要のないテキストにのみ使います。塗りつぶしのアイコンなどの非テキストコンテンツにも適しています。それより下では、Lc 15が、区切り線（太さ5px以上）など見分けられればよい非テキスト要素の最小値です。";
 
-/* APCA 45 */
-"color.apca.45" = "APCA Lc 45は、見出しなどの大きなテキストの最小値です。通常のウェイトで36px以上、または太字で24px以上が必要です。";
 
-/* APCA 60 */
-"color.apca.60" = "APCA Lc 60は、サブ見出しやキャプションなど、本文以外のコンテンツテキストの最小値です。通常のウェイトで24px以上、または太字で16px以上が必要です。";
 
-/* APCA 75 */
-"color.apca.75" = "APCA Lc 75は本文テキストの最小値です。通常のウェイトで18px以上、または太字で14px以上が必要です。長い文章にはLc 90が推奨されます。";
 
 /* Baseline */
 "color.apca.baseline" = "ベースライン";

@@ -3,7 +3,6 @@ import SwiftUI
 struct ComplianceToggle: View {
     var title: String
     var isCompliant: Bool
-    var tooltip: String
     var large: Bool = false
     var combined: Bool = false
     var size: ComplianceToggleGroup.Sizes
@@ -50,12 +49,11 @@ struct ComplianceToggle: View {
         }
         .foregroundStyle(isCompliant ? .primary
             : .secondary)
-        .help(tooltip)
     }
 }
 
 struct ComplianceToggle_Previews: PreviewProvider {
     static var previews: some View {
-        ComplianceToggle(title: "AA", isCompliant: true, tooltip: "Help text", size: .full)
+        ComplianceToggle(title: "AA", isCompliant: true, size: .full)
     }
 }

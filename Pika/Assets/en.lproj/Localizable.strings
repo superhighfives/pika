@@ -176,14 +176,10 @@
 /* Contrast ratio */
 "color.ratio" = "Contrast";
 
-/* Contrast ratio is a measure of the difference in perceived brightness between two colors, used to calculate the contrast ratio. */
-"color.ratio.description" = "Contrast ratio is a measure of the difference in perceived brightness between two colors, used to calculate the contrast ratio.";
 
 /* Contrast Value (Lc) */
 "color.lc" = "Contrast (Lc)";
 
-/* Lightness contrast (Lc) is a measure of the lightness difference between two colors, used to calculate the contrast value. */
-"color.lc.description" = "Lightness contrast (Lc) is a measure of the lightness difference between two colors, used to calculate the contrast value.";
 
 /* WCAG Compliance */
 "color.wcag" = "WCAG Compliance";
@@ -203,32 +199,14 @@
 /* Outside the display's color range */
 "color.gamut.outside" = "Your display can’t show this color, so the swatch shows the closest one it can. Lab and OKLCH keep the exact value you entered; hex and RGB show the closest color.";
 
-/* WCAG 3:1 */
-"color.wcag.30" = "Needs a contrast ratio of 3:1 or more. WCAG 2 SC 1.4.3 Contrast (Minimum), level AA, for large text: 18pt (24px) or larger, or 14pt (18.66px) bold. Also SC 1.4.11 Non-text Contrast, level AA, for UI components and graphics.";
 
-/* WCAG 4.5:1 */
-"color.wcag.45" = "Needs a contrast ratio of 4.5:1 or more. WCAG 2 SC 1.4.3 Contrast (Minimum), level AA, for normal text, and SC 1.4.6 Contrast (Enhanced), level AAA, for large text: 18pt (24px) or larger, or 14pt (18.66px) bold.";
 
-/* WCAG 4.5:1, normal text only (AA) */
-"color.wcag.45.normal" = "Needs a contrast ratio of 4.5:1 or more. WCAG 2 SC 1.4.3 Contrast (Minimum), level AA, for normal text.";
 
-/* WCAG 4.5:1, large text only (AAA) */
-"color.wcag.45.large" = "Needs a contrast ratio of 4.5:1 or more. WCAG 2 SC 1.4.6 Contrast (Enhanced), level AAA, for large text: 18pt (24px) or larger, or 14pt (18.66px) bold.";
 
-/* WCAG 7:1 */
-"color.wcag.70" = "Needs a contrast ratio of 7:1 or more. WCAG 2 SC 1.4.6 Contrast (Enhanced), level AAA, for normal text.";
 
-/* APCA 30 */
-"color.apca.30" = "APCA Lc 30 is the absolute minimum for any text, and only for text that doesn’t need to be read fluently, like placeholders, disabled controls and copyright notices. Also suits solid icons and other non-text content. Below it, Lc 15 is the minimum for non-text that only needs to be noticed, like dividers at least 5px thick.";
 
-/* APCA 45 */
-"color.apca.45" = "APCA Lc 45 is the minimum for large text such as headlines: at least 36px at regular weight, or 24px bold.";
 
-/* APCA 60 */
-"color.apca.60" = "APCA Lc 60 is the minimum for content text that isn’t body text, like subheadings and captions: at least 24px at regular weight, or 16px bold.";
 
-/* APCA 75 */
-"color.apca.75" = "APCA Lc 75 is the minimum for body text: at least 18px at regular weight, or 14px bold. Lc 90 is preferred for long passages.";
 
 /* Baseline */
 "color.apca.baseline" = "Baseline";
