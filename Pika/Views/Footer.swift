@@ -90,6 +90,7 @@ private struct FooterRow: View {
 
 private struct CompactBadge: View {
     var title: String
+    var large = false
     var isCompliant: Bool
     var tooltip: String
 
@@ -97,9 +98,13 @@ private struct CompactBadge: View {
         HStack(alignment: .center, spacing: 2.0) {
             IconImage(name: isCompliant ? "checkmark.circle.fill" : "xmark.circle", resizable: true)
                 .frame(width: 12.0, height: 12.0)
-            Text(title)
+                // Otherwise VoiceOver reads the symbol's own name, as in `ComplianceToggle`.
+                .accessibilityLabel(isCompliant ? PikaText.textColorPass : PikaText.textColorFail)
+            Text(large ? "\(title) LG" : title)
                 .font(.system(size: 11, weight: .medium))
                 .fixedSize()
+                // VoiceOver would spell out the abbreviation ("L G"); read the word.
+                .accessibilityLabel(large ? "\(title) \(PikaText.textColorLarge)" : title)
         }
         .foregroundStyle(isCompliant ? Color.primary : Color.secondary.opacity(0.5))
         .help(tooltip)
@@ -143,16 +148,16 @@ private struct CompactBothFooter: View {
 
                 if combineCompliance {
                     HStack(spacing: 10.0) {
-                        CompactBadge(title: "AA LG", isCompliant: wcag.ratio30, tooltip: PikaText.textColorWCAG30)
-                        CompactBadge(title: "AA/AAA LG", isCompliant: wcag.ratio45, tooltip: PikaText.textColorWCAG45)
+                        CompactBadge(title: "AA", large: true, isCompliant: wcag.ratio30, tooltip: PikaText.textColorWCAG30)
+                        CompactBadge(title: "AA/AAA", large: true, isCompliant: wcag.ratio45, tooltip: PikaText.textColorWCAG45)
                         CompactBadge(title: "AAA", isCompliant: wcag.ratio70, tooltip: PikaText.textColorWCAG70)
                     }
                 } else {
                     HStack(spacing: 10.0) {
                         CompactBadge(title: "AA", isCompliant: wcag.ratio45, tooltip: PikaText.textColorWCAG45Normal)
                         CompactBadge(title: "AAA", isCompliant: wcag.ratio70, tooltip: PikaText.textColorWCAG70)
-                        CompactBadge(title: "AA LG", isCompliant: wcag.ratio30, tooltip: PikaText.textColorWCAG30)
-                        CompactBadge(title: "AAA LG", isCompliant: wcag.ratio45, tooltip: PikaText.textColorWCAG45Large)
+                        CompactBadge(title: "AA", large: true, isCompliant: wcag.ratio30, tooltip: PikaText.textColorWCAG30)
+                        CompactBadge(title: "AAA", large: true, isCompliant: wcag.ratio45, tooltip: PikaText.textColorWCAG45Large)
                     }
                 }
             }
