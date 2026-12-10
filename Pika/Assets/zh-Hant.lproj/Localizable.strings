@@ -423,7 +423,7 @@
 "help.basics.wcag.title" = "WCAG 結果";
 
 /* What the WCAG badges check */
-"help.basics.wcag" = "AA 和 AAA 是 WCAG 2 的級別，來自成功準則 1.4.3 和 1.4.6。LG 表示大文字：18pt 以上，或 14pt 以上粗體。3:1 檢查也適用於介面和圖形（1.4.11）。";
+"help.basics.wcag" = "AA 和 AAA 是 WCAG 2 的級別。一般文字的 AA 需要 4.5:1（成功準則 1.4.3），AAA 需要 7:1（1.4.6）。LG 表示大文字（18pt 以上，或 14pt 以上粗體），AA 需要 3:1，AAA 需要 4.5:1。3:1 檢查也適用於介面和圖形（1.4.11）。";
 
 /* Reading the APCA results */
 "help.basics.apca.title" = "APCA 結果";

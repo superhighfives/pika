@@ -423,7 +423,7 @@
 "help.basics.wcag.title" = "WCAG-Ergebnisse";
 
 /* What the WCAG badges check */
-"help.basics.wcag" = "AA und AAA sind WCAG 2-Level aus den Erfolgskriterien 1.4.3 und 1.4.6. LG steht für großen Text: ab 18pt oder ab 14pt fett. Die 3:1-Prüfung gilt auch für Bedienelemente und Grafiken (1.4.11).";
+"help.basics.wcag" = "AA und AAA sind WCAG 2-Level. Normaler Text braucht 4,5:1 für AA (Erfolgskriterium 1.4.3) und 7:1 für AAA (1.4.6). LG steht für großen Text, ab 18pt oder ab 14pt fett: Er braucht 3:1 für AA und 4,5:1 für AAA. Die 3:1-Prüfung gilt auch für Bedienelemente und Grafiken (1.4.11).";
 
 /* Reading the APCA results */
 "help.basics.apca.title" = "APCA-Ergebnisse";

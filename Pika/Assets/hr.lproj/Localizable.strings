@@ -423,7 +423,7 @@
 "help.basics.wcag.title" = "Rezultati WCAG";
 
 /* What the WCAG badges check */
-"help.basics.wcag" = "AA i AAA razine su WCAG 2, iz kriterija 1.4.3 i 1.4.6. Vel. označava veliki tekst: 18 pt ili veći, ili 14 pt podebljano. Provjera 3:1 obuhvaća i sučelje i grafiku (1.4.11).";
+"help.basics.wcag" = "AA i AAA razine su WCAG 2. Običan tekst traži 4,5:1 za AA (kriterij 1.4.3) i 7:1 za AAA (1.4.6). Vel. označava veliki tekst, 18 pt ili veći ili 14 pt podebljano, koji traži 3:1 za AA i 4,5:1 za AAA. Provjera 3:1 obuhvaća i sučelje i grafiku (1.4.11).";
 
 /* Reading the APCA results */
 "help.basics.apca.title" = "Rezultati APCA";

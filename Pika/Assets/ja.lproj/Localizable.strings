@@ -423,7 +423,7 @@
 "help.basics.wcag.title" = "WCAGの結果";
 
 /* What the WCAG badges check */
-"help.basics.wcag" = "AAとAAAはWCAG 2のレベルで、達成基準1.4.3と1.4.6に基づきます。「大」は大きなテキスト（18pt以上、または14pt以上の太字）です。3:1のチェックはUIやグラフィックにも適用されます（1.4.11）。";
+"help.basics.wcag" = "AAとAAAはWCAG 2のレベルです。通常のテキストはAAで4.5:1（達成基準1.4.3）、AAAで7:1（1.4.6）が必要です。「大」は大きなテキスト（18pt以上、または14pt以上の太字）で、AAで3:1、AAAで4.5:1が必要です。3:1のチェックはUIやグラフィックにも適用されます（1.4.11）。";
 
 /* Reading the APCA results */
 "help.basics.apca.title" = "APCAの結果";

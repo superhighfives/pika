@@ -423,7 +423,7 @@
 "help.basics.wcag.title" = "Résultats WCAG";
 
 /* What the WCAG badges check */
-"help.basics.wcag" = "AA et AAA sont des niveaux WCAG 2, issus des critères 1.4.3 et 1.4.6. LG désigne le texte large : 18pt ou plus, ou 14pt en gras. Le test 3:1 couvre aussi l’interface et les graphiques (1.4.11).";
+"help.basics.wcag" = "AA et AAA sont des niveaux WCAG 2. Le texte normal exige 4.5:1 pour AA (critère 1.4.3) et 7:1 pour AAA (1.4.6). LG désigne le texte large, de 18pt ou plus ou de 14pt en gras, qui exige 3:1 pour AA et 4.5:1 pour AAA. Le test 3:1 couvre aussi l’interface et les graphiques (1.4.11).";
 
 /* Reading the APCA results */
 "help.basics.apca.title" = "Résultats APCA";
