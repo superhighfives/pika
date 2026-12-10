@@ -24,9 +24,7 @@ enum PikaText {
     static let textColorPass = NSLocalizedString("color.wcag.pass", comment: "Pass")
     static let textColorFail = NSLocalizedString("color.wcag.fail", comment: "Fail")
     static let textColorRatio = NSLocalizedString("color.ratio", comment: "Contrast Ratio")
-    // swiftlint:disable:next line_length
     static let textLightnessContrastValue = NSLocalizedString("color.lc", comment: "Lightness Contrast Level")
-    // swiftlint:disable:next line_length
     static let textColorWCAG = NSLocalizedString("color.wcag", comment: "WCAG Compliance")
     static let textColorAPCA = NSLocalizedString("color.apca", comment: "APCA Compliance")
     static let textColorSwap = NSLocalizedString("color.swap", comment: "Swap")

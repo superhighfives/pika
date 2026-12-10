@@ -234,6 +234,7 @@ struct Footer: View {
                 NSApp.sendAction(#selector(AppDelegate.openHelpWindow), to: nil, from: nil)
             }
             .opacity(isHovering ? 1 : 0)
+            .allowsHitTesting(isHovering)
         }
         .padding(.horizontal, 12.0)
         .modify { footer in
