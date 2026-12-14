@@ -24,16 +24,9 @@ enum PikaText {
     static let textColorPass = NSLocalizedString("color.wcag.pass", comment: "Pass")
     static let textColorFail = NSLocalizedString("color.wcag.fail", comment: "Fail")
     static let textColorRatio = NSLocalizedString("color.ratio", comment: "Contrast Ratio")
-    // swiftlint:disable:next line_length
-    static let textColorRatioDescription = NSLocalizedString("color.ratio.description", comment: "Contrast ratio is a measure of the difference in perceived brightness between two colors, used to calculate the contrast ratio.")
     static let textLightnessContrastValue = NSLocalizedString("color.lc", comment: "Lightness Contrast Level")
-    // swiftlint:disable:next line_length
-    static let textLightnessContrastValueDescription = NSLocalizedString("color.lc.description", comment: "Lightness contrast (Lc) is a measure of the lightness difference between two colors, used to calculate the contrast value.")
     static let textColorWCAG = NSLocalizedString("color.wcag", comment: "WCAG Compliance")
     static let textColorAPCA = NSLocalizedString("color.apca", comment: "APCA Compliance")
-    static let textColorWCAG30 = NSLocalizedString("color.wcag.30", comment: "WCAG 3:1")
-    static let textColorWCAG45 = NSLocalizedString("color.wcag.45", comment: "WCAG 4.5:1")
-    static let textColorWCAG70 = NSLocalizedString("color.wcag.70", comment: "WCAG 7:1")
     static let textColorSwap = NSLocalizedString("color.swap", comment: "Swap")
     static let textColorSwapDetail = NSLocalizedString("color.swap.detail", comment: "Swap colors")
     static let textColorUndo = NSLocalizedString("color.undo", comment: "Undo")
@@ -82,6 +75,10 @@ enum PikaText {
     static let textHelpBasicsContrast = NSLocalizedString("help.basics.contrast", comment: "Why check contrast description")
     static let textHelpBasicsStandardsTitle = NSLocalizedString("help.basics.standards.title", comment: "WCAG and APCA")
     static let textHelpBasicsStandards = NSLocalizedString("help.basics.standards", comment: "WCAG and APCA description")
+    static let textHelpBasicsWCAGTitle = NSLocalizedString("help.basics.wcag.title", comment: "Reading the WCAG results")
+    static let textHelpBasicsWCAG = NSLocalizedString("help.basics.wcag", comment: "What the WCAG badges check")
+    static let textHelpBasicsAPCATitle = NSLocalizedString("help.basics.apca.title", comment: "Reading the APCA results")
+    static let textHelpBasicsAPCA = NSLocalizedString("help.basics.apca", comment: "What the APCA badges check")
     static let textHelpBasicsPickersTitle = NSLocalizedString("help.basics.pickers.title", comment: "Ways to pick a color")
     static let textHelpBasicsPickers = NSLocalizedString("help.basics.pickers", comment: "Basic, Pro and system color picker description")
     static let textHelpBasicsEditingTitle = NSLocalizedString("help.basics.editing.title", comment: "Editing values")
@@ -262,10 +259,6 @@ enum PikaText {
     static let textAPCABody = NSLocalizedString("color.apca.body", comment: "Body Text")
 
     // APCA Tooltips
-    static let textColorAPCA30 = NSLocalizedString("color.apca.30", comment: "APCA ≥30")
-    static let textColorAPCA45 = NSLocalizedString("color.apca.45", comment: "APCA ≥45")
-    static let textColorAPCA60 = NSLocalizedString("color.apca.60", comment: "APCA ≥60")
-    static let textColorAPCA75 = NSLocalizedString("color.apca.75", comment: "APCA ≥75")
 
     // History
     static let textHistoryTitle = NSLocalizedString("history.title", comment: "History")
@@ -450,6 +443,13 @@ enum PikaText {
         "preferences.swatches.title",
         comment: "How palette swatches are drawn: \"Aa\" in the pair's colours, or the two colours stacked"
     )
+    static let textPaletteICloudSync = NSLocalizedString(
+        "preferences.palettes.icloud", comment: "Setting: sync saved palettes with iCloud"
+    )
+    static let textPaletteICloudSyncNote = NSLocalizedString(
+        "preferences.palettes.icloud.note",
+        comment: "Note under the Palettes settings: what iCloud sync covers"
+    )
 
     // Copy Settings
     static let textCopyTitle = NSLocalizedString("preferences.copy.title", comment: "Copy Settings")
@@ -460,6 +460,8 @@ enum PikaText {
         "preferences.copy.automatic",
         comment: "Automatically copy color to clipboard on pick"
     )
+    static let textPlaySound = NSLocalizedString("preferences.pick.sound", comment: "Play a sound on pick")
+    static let textPickSound = NSLocalizedString("preferences.pick.sound.choice", comment: "Sound")
 
     // Color Format
     static let textFormatTitle = NSLocalizedString("preferences.format.title", comment: "Color Format")

@@ -29,6 +29,16 @@ let basics: [HelpBasic] = [
         title: PikaText.textHelpBasicsStandardsTitle, text: PikaText.textHelpBasicsStandards
     ),
     HelpBasic(
+        symbol: "checkmark.circle",
+        tint: (light: Color(red: 0.020, green: 0.588, blue: 0.412), dark: Color(red: 0.204, green: 0.827, blue: 0.600)),
+        title: PikaText.textHelpBasicsWCAGTitle, text: PikaText.textHelpBasicsWCAG
+    ),
+    HelpBasic(
+        symbol: "circle.lefthalf.filled",
+        tint: (light: Color(red: 0.051, green: 0.580, blue: 0.533), dark: Color(red: 0.176, green: 0.831, blue: 0.749)),
+        title: PikaText.textHelpBasicsAPCATitle, text: PikaText.textHelpBasicsAPCA
+    ),
+    HelpBasic(
         symbol: "eyedropper",
         tint: (light: Color(red: 0.753, green: 0.149, blue: 0.827), dark: Color(red: 0.910, green: 0.475, blue: 0.976)),
         title: PikaText.textHelpBasicsPickersTitle, text: PikaText.textHelpBasicsPickers

@@ -276,6 +276,10 @@ struct EditableColorValue: View {
         .onChange(of: style) { _ in handleFormatOrStyleChange() }
         .onChange(of: colorSpace) { _ in handleFormatOrStyleChange() }
         .onChange(of: dismissEditingTrigger) { _ in focusedIndex = nil }
+        .onReceive(
+            NotificationCenter.default.publisher(for: .triggerPickForeground)
+                .merge(with: NotificationCenter.default.publisher(for: .triggerPickBackground))
+        ) { _ in endEditingForPick() }
     }
 
     /// Whether a colour change came from somewhere other than this view, given `ownWrite`, the
@@ -624,6 +628,20 @@ struct EditableColorValue: View {
         }
         focusedIndex = nil
         endSession(resync: true)
+    }
+
+    /// A pick from ⌘D, a global shortcut, the menu or a pika:// link ends the edit as a blur does,
+    /// as a swatch click already did (`PickTarget`). Otherwise the loupe saved the typed, unrecorded
+    /// colour to restore on cancel. Runs as the notification posts, ahead of `Eyedropper.start`'s
+    /// deferred `begin`; `dismissEditingTrigger` only lands on the next SwiftUI update.
+    private func endEditingForPick() {
+        guard isEditing else { return }
+        if isScrubbing, let sessionOwner {
+            finishDragOrScrollSession(index: sessionOwner)
+        } else {
+            finishEditing()
+        }
+        focusedIndex = nil
     }
 
     /// An external eyedropper pick landed while a field was focused — abort the edit so the

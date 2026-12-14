@@ -99,6 +99,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // Before `Eyedroppers` loads history, which the colour space migration may rewrite.
         prepareColorSpace()
         eyedroppers = Eyedroppers()
+        PaletteSync.shared.start()
         setupInterface()
         #if TARGET_SPARKLE
             setupUpdateStatusBar()

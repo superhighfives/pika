@@ -54,6 +54,7 @@ struct AppearanceSettings: View {
     @Default(.windowShadow) var windowShadow
     @Default(.contrastStandard) var contrastStandard
     @Default(.paletteSwatchStyle) var paletteSwatchStyle
+    @Default(.syncPalettesWithICloud) var syncPalettesWithICloud
     @EnvironmentObject var eyedroppers: Eyedroppers
 
     var body: some View {
@@ -101,7 +102,7 @@ struct AppearanceSettings: View {
                     compliancePreview.frame(height: 115)
                 }
             }
-            SettingsGroup(title: PikaText.textViewPalettes) {
+            SettingsGroup(title: PikaText.textViewPalettes, footer: PaletteSync.isAvailable ? PikaText.textPaletteICloudSyncNote : nil) {
                 SettingsRow(PikaText.textPaletteSwatches) {
                     Picker(PikaText.textPaletteSwatches, selection: $paletteSwatchStyle) {
                         ForEach(PaletteSwatchStyle.allCases, id: \.self) { value in
@@ -111,6 +112,10 @@ struct AppearanceSettings: View {
                     .labelsHidden()
                     .pickerStyle(.segmented)
                     .fixedSize()
+                }
+                if PaletteSync.isAvailable { // Only builds signed for iCloud key-value storage can sync.
+                    SettingsDivider()
+                    SettingsToggle(PikaText.textPaletteICloudSync, isOn: $syncPalettesWithICloud)
                 }
             }
         }
@@ -136,6 +141,8 @@ struct PickingSettings: View {
     @Default(.hidePikaWhilePicking) var hidePikaWhilePicking
     @Default(.pickContrastingColor) var pickContrastingColor
     @Default(.copyColorOnPick) var copyColorOnPick
+    @Default(.playSoundOnPick) var playSoundOnPick
+    @Default(.pickSound) var pickSound
     @Default(.showColorOverlay) var showColorOverlay
     @Default(.colorOverlayDuration) var colorOverlayDuration
     @State private var pendingRelaunch = false
@@ -169,6 +176,22 @@ struct PickingSettings: View {
                 SettingsToggle(PikaText.textPickContrasting, isOn: $pickContrastingColor)
                 SettingsDivider()
                 SettingsToggle(PikaText.textCopyAutomatic, isOn: $copyColorOnPick)
+                SettingsDivider()
+                SettingsToggle(PikaText.textPlaySound, isOn: $playSoundOnPick)
+                if playSoundOnPick {
+                    SettingsRow(PikaText.textPickSound) {
+                        Picker(PikaText.textPickSound, selection: $pickSound) {
+                            // System sound names, shown as macOS shows them.
+                            ForEach(PickSound.allCases, id: \.self) { sound in
+                                Text(verbatim: sound.rawValue).tag(sound)
+                            }
+                        }
+                        .labelsHidden()
+                        .fixedSize()
+                        // Preview the choice, so you know what you've picked.
+                        .onChange(of: pickSound) { _, sound in sound.play() }
+                    }
+                }
                 // The Pro picker shows the colour live in the loupe, so the post-pick overlay
                 // (and its duration) is redundant there.
                 if pickerStyle != .custom {

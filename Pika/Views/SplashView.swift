@@ -459,6 +459,7 @@ struct PickerChoiceView: View {
         CustomColorPickSession.requestAccess { granted in
             Defaults[.pickerStyle] = .custom
             pendingRelaunch.wrappedValue = !granted
+            CustomColorPickSession.isAwaitingRelaunch = !granted
             // The system only shows its prompt the first time; once the choice has been made
             // (e.g. the user revoked it), the request is a no-op — so open the Screen
             // Recording pane directly, with Pika's icon beside it to drag in.
